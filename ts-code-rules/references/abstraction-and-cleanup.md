@@ -5,11 +5,13 @@ Owns Core Rule 5.
 ## Mandatory Rules
 
 1. **Prohibit premature abstraction.** Keep simple one-use logic inline near its use. Extract a function, class, or composable only for real complexity, reuse, or an independent responsibility; do not split a continuous workflow into helpers without that value.
-2. **Validate once at the boundary.** Validate external data at the boundary where it enters a trusted internal flow, then use the validated type contracts internally instead of repeating the same checks at every layer. Revalidate when data changes invalidate a guarantee or a new untrusted boundary is crossed. Type annotations and assertions do not replace runtime validation; new business conditions still require their own checks.
+2. **Validate only for a concrete requirement at its owning boundary.** Use established page, route, and component parameter contracts directly. External origin alone does not justify type, emptiness, regular-expression, range, or conversion checks; do not invent positive-integer, length, or other ID formats. Leave identifier validity, record existence, and access decisions with their existing responsible layer unless a specific requirement needs earlier validation. Reuse unchanged guarantees internally instead of repeating checks across pages, hooks, and APIs. Revalidate only when a concrete requirement applies and its guarantee has changed or does not cover the new input. Type annotations and assertions do not replace runtime validation that is actually required.
 3. **Avoid redundant structures.** Remove pass-through wrappers and meaningless intermediates. Retain structures that add business meaning, reuse, type narrowing, material readability, or correctness. Do not create a wrapper, variable, callback extraction, or guard merely to give it a name or attach a comment.
 4. **Limit cleanup to the current change.** Remove unused imports, variables, functions, types, temporary debugging, obsolete comments, and redundant aliases owned by the change. Do not expand this into unrelated legacy cleanup; separately requested cleanup still requires verification that removal is safe.
 
 Preserve the try/catch required by [Async and Try/Catch](async-and-try-catch.md) when an awaited operation can throw or reject, including rethrow-only catches. Do not add a catch solely for an await verified not to throw or reject; preserve any catch needed for other throwing statements.
+
+Shared loading, UI restrictions, and operation-entry guards belong to [Defensive Programming and Interaction State](defensive-programming.md).
 
 ## Example Context
 
@@ -120,7 +122,7 @@ candidates.forEach((candidate) => {
 
 ## Scenario 5: Validate External Data Once, Then Use Its Type Contract
 
-An external candidate identifier arrives as `unknown`. The boundary parser owns validation that it is a string containing non-whitespace text. The returned string is an immutable value, so the guarantee remains valid during this internal assignment. Parsing is an independent boundary responsibility even with one caller.
+An import feature explicitly requires malformed candidate identifiers to be rejected before updating selection. Its input is `unknown`, and its boundary parser owns the required string/non-whitespace check. The returned string is immutable, so the guarantee remains valid during this internal assignment. This concrete import requirement justifies parsing even with one caller; external origin alone would not.
 
 **Positive example:**
 
@@ -155,7 +157,7 @@ if (typeof candidateId !== 'string' || candidateId.trim() === '') {
 selection.candidateId = candidateId
 ```
 
-A cast such as `externalCandidateId as string` would skip the parser rather than validate anything. A later edit or new external payload requires validation at its own boundary; authorization, current status, and other new business decisions are not duplicate input checks.
+A cast such as `externalCandidateId as string` would skip this required parser rather than validate anything. Revalidate changed or new input only where the concrete requirement still calls for it. Authorization, current status, and other independent business decisions are not duplicate input checks.
 
 ## Scenario 6: Extract a Genuinely Reused Responsibility
 
@@ -230,10 +232,34 @@ try {
 
 This cleanup does not authorize deleting a neighboring legacy export with unverified callers or changing unrelated naming and formatting.
 
+## Scenario 8: Use the Established Route Parameter Contract
+
+The verified route contract supplies a single string task ID; the API owns identifier validity. These fragments show only parameter acquisition inside the existing request try block. Request, feedback, and loading handling remain unchanged. The assertion expresses the established contract, not runtime validation.
+
+**Positive example:**
+
+```ts
+const taskId = route.query.taskId as string
+```
+
+**Negative example:**
+
+The page invents a positive-integer requirement.
+
+```ts
+const taskId = route.query.taskId
+if (typeof taskId !== 'string' || !/^[1-9]\d*$/.test(taskId)) {
+  throw new Error('任务标识无效')
+}
+```
+
+Do not add parsing, numeric conversion, or repeated checks in hooks/APIs without a concrete requirement.
+
 ## Review Checklist
 
 - Simple one-use logic stays near its use; extraction has real complexity, reuse, or an independent responsibility.
-- External data is validated at its trust boundary; internal consumers do not repeat checks of unchanged guarantees. Assertions are not validation, and new untrusted inputs or invalidated guarantees are checked again.
+- Each validation has a concrete requirement and responsible layer; external origin alone does not justify it. Established page/route/component contracts are reused without invented type, emptiness, format, range, or conversion checks.
+- Internal consumers reuse unchanged guarantees; assertions do not replace required validation, and changed or new input is checked only where the actual requirement calls for it.
 - Wrappers and intermediates add concrete value; guard removal follows a verified runtime contract, not an assumption. Comments do not justify redundant structure.
 - Dead code and debugging owned by the change are removed without unrelated cleanup or public-contract changes.
 - Necessary guards and required asynchronous failure handling remain intact.
