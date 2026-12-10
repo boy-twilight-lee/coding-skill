@@ -132,13 +132,22 @@ export type DrawerInstance = InstanceType<typeof Drawer>
 The consumer uses that public entry:
 
 ```ts
-import { DrawerInstance } from '@/components/drawer'
-import Drawer from '@/components/drawer'
+import Drawer, { DrawerInstance } from '@/components/drawer'
 
 const drawerRef = ref<DrawerInstance | null>(null)
 ```
 
 The ref import is omitted only with verified auto-import coverage; use separate import type when verified tooling requires it. No external instance consumer means no required instance-type export.
+
+**Negative example:**
+
+With the same public instance type available, do not couple the consumer to the SFC implementation or reconstruct the public type locally:
+
+```ts
+import Drawer from '@/components/drawer/index.vue'
+
+const drawerRef = ref<InstanceType<typeof Drawer> | null>(null)
+```
 
 ## Scenario 4: Keep Helpers and Styles with Their Owners
 

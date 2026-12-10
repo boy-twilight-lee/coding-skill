@@ -40,6 +40,14 @@ For a new component without a unified convention, choose Less if it is already s
 
 The Less block above is wrong when it replaces an existing SCSS component merely by preference, overrides a unified convention for another preprocessor, or is emitted before the required compiler support is available.
 
+For the same existing SCSS component in the first positive example, this replacement is the concrete counterexample:
+
+```vue
+<style lang="less" scoped>
+@import './index.less';
+</style>
+```
+
 ## Review Checklist
 
 - Existing components keep their original style language; new components follow the unified convention first, with Less selected only under the stated support or no-preprocessor conditions.

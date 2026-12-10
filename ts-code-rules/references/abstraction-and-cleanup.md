@@ -124,9 +124,9 @@ candidates.forEach((candidate) => {
 
 An import feature explicitly requires malformed candidate identifiers to be rejected before updating selection. Its input is `unknown`, and its boundary parser owns the required string/non-whitespace check. The returned string is immutable, so the guarantee remains valid during this internal assignment. This concrete import requirement justifies parsing even with one caller; external origin alone would not.
 
-**Positive example:**
+**Shared boundary parser:**
 
-The parser rejects invalid input once; the internal consumer uses the validated result directly.
+The parser rejects invalid input once. Both consumers below reuse this same implementation; the difference is whether the unchanged parsed result is checked again.
 
 ```ts
 const parseCandidateId = (value: unknown): string => {
@@ -135,6 +135,11 @@ const parseCandidateId = (value: unknown): string => {
   }
   return value
 }
+```
+
+**Positive example:**
+
+```ts
 const candidateId = parseCandidateId(externalCandidateId)
 selection.candidateId = candidateId
 ```
@@ -144,12 +149,6 @@ selection.candidateId = candidateId
 The internal consumer repeats the parser's string and nonempty checks on the unchanged value. Repeating this at more internal layers adds no guarantee.
 
 ```ts
-const parseCandidateId = (value: unknown): string => {
-  if (typeof value !== 'string' || value.trim() === '') {
-    throw new Error('候选人标识无效')
-  }
-  return value
-}
 const candidateId = parseCandidateId(externalCandidateId)
 if (typeof candidateId !== 'string' || candidateId.trim() === '') {
   throw new Error('候选人标识无效')

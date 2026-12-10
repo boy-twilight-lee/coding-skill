@@ -73,6 +73,97 @@ Keep TypeScript entries declarative: they re-export public declarations instead 
 
 Owner-private directories are optional. For Vue pages and components, follow the fixed owner structure in `vue-code-rules`: use only `component/`, `hooks/`, `constants/`, `type/`, the prescribed style form, and the required component entries. Keep cohesive private functional helpers in focused utility hooks under `hooks/`; do not add a component-private `utils/`, `helpers/`, or loose root helper files. Genuinely shared stateless functions belong in the established project `utils` layer. Other owner types retain their established private layout. Add only entries required by the actual owner, and keep their public surface no broader than their real consumers require.
 
+## Shared Example Context
+
+The source map above is shared by the following placement comparisons. These are selected paths, not complete directory manifests; required entries remain in place. A candidate detail page alone owns its selection, query contract, and formatting helper. A second independent page already consumes the established mobile-formatting utility. Existing routing and session modules own application-wide routing and login state. Do not generate unused directories from this example.
+
+## Scenario 1: Keep Private Capabilities with Their Owner
+
+**Positive example:**
+
+```text
+src/pages/candidate-detail/hooks/useCandidateSelection.ts
+src/pages/candidate-detail/hooks/useCandidateTools.ts
+src/pages/candidate-detail/type/index.ts
+src/utils/mobile.ts
+src/utils/index.ts
+```
+
+**Negative example:**
+
+The same page-private state and contracts are promoted without consumers, while the genuinely shared mobile formatter is copied into each page:
+
+```text
+src/store/candidate-detail-selection.ts
+src/type/candidate-detail-query.ts
+src/utils/candidate-detail-tools.ts
+src/pages/candidate-detail/hooks/useMobileFormat.ts
+src/pages/candidate-list/hooks/useMobileFormat.ts
+```
+
+## Scenario 2: Keep Bootstrap, Router, and State Responsibilities Separate
+
+**Positive example:**
+
+```text
+src/main.ts                         Creates the app and installs router/store
+src/router/routes.ts                Declares route records and guards
+src/store/session.ts                Owns the shared signed-in session
+src/apis/candidate-api.ts           Owns candidate transport
+src/pages/candidate-detail/index.vue Owns the detail workflow
+```
+
+**Negative example:**
+
+Under the same responsibilities, placing the detail workflow and transport in bootstrap, a page view in router, or session state in stateless utilities violates ownership:
+
+```text
+src/main.ts              Loads and edits the candidate detail
+src/router/detail.vue    Implements the detail view
+src/utils/session.ts     Holds mutable signed-in session state
+```
+
+## Scenario 3: Supply Module and Stylesheet Entries
+
+The project already uses Less. These are the complete contents of the illustrated API and style directories; other source layers are omitted.
+
+**Positive example:**
+
+```text
+src/apis/
+|-- candidate-api.ts
+`-- index.ts
+src/styles/
+|-- reset.less
+|-- theme.less
+`-- index.less
+```
+
+The API entry and style entry respectively contain:
+
+```ts
+export { fetchCandidateList } from './candidate-api'
+```
+
+```less
+@import './reset.less';
+@import './theme.less';
+```
+
+Bootstrap consumes `@/styles/index.less` once. The order preserves the project's reset-before-theme cascade.
+
+**Negative example:**
+
+```text
+src/apis/
+`-- candidate-api.ts
+src/styles/
+|-- reset.less
+`-- theme.less
+```
+
+Scattered bootstrap imports of both child styles do not replace the required stylesheet entry. Do not add `index.ts` to assets merely to imitate module directories; Vue page/component owners still need their own entries.
+
 ## Related Boundary Rule
 
 When selecting cross-owner import paths or exposing declarations, also read [Cross-Module Public Entries](public-entries.md). That reference owns alias selection and barrel behavior; this reference owns source-layer placement.

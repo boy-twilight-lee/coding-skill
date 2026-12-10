@@ -10,6 +10,8 @@ Owns Core Rule 8.
 
 ## Scenario 1: Keep Try/Catch with Meaningful Failure Handling
 
+Shared context: the owner supplies the candidate bindings and request functions. Requests can throw or reject unless a scenario explicitly verifies otherwise. `Message` is the page's single feedback owner; lower layers that propagate errors do not toast. The skill's caught-error message contract applies, subject to reporting actual TypeScript configuration conflicts. The paired fragments replace the same operation, not the entire application.
+
 Assume `getCandidate` can throw or reject and this page owns failure feedback through its existing `Message` API. Lack of local handling does not make the operation non-throwing. Examples using `Message.error` below assume the same feedback ownership without duplicate reporting upstream.
 
 **Positive example:**
@@ -55,6 +57,23 @@ try {
 
 One cohesive flow does not require a separate wrapper for each await. Each await that can throw or reject must remain within the current function's try block; a catch outside a callback does not protect an await inside that callback.
 
+**Negative example:**
+
+The second rejection escapes the local handler:
+
+```ts
+let profile: CandidateProfile
+try {
+  profile = await fetchCandidateProfile(candidateId)
+} catch (error) {
+  Message.error(error.message)
+  return
+}
+const permissions = await fetchCandidatePermissions(profile.roleId)
+```
+
+These are function-body excerpts; the returned profile is used for the dependent permission request in both versions.
+
 ## Scenario 3: Preserve the Caller's Failure Contract
 
 **Positive example:**
@@ -72,6 +91,18 @@ const submitCandidate = async (): Promise<Candidate> => {
 ```
 
 An empty catch consumes the rejection. Missing local handling is not permission to discard a failure; preserve propagation when the caller owns it. Ignoring a failure is a documented exception only when the verified contract allows it.
+
+**Negative example:**
+
+This version silently resolves on failure and breaks the required `Promise<Candidate>` contract:
+
+```ts
+const submitCandidate = async (): Promise<Candidate> => {
+  try {
+    return await saveCandidate(buildCandidatePayload(form))
+  } catch (error) {}
+}
+```
 
 ## Scenario 4: Read the Guaranteed Message Directly
 
@@ -114,6 +145,34 @@ Do not add an unreachable catch merely because this verified operation is asynch
 try {
   const candidate = await readCachedCandidate(candidateId)
   detail.value = candidate
+} catch (error) {
+  Message.error(error.message)
+}
+```
+
+## Scenario 6: Catch Inside the Asynchronous Callback
+
+The owner registers an async listener with `onCandidateSelected`; registration itself does not await the callback. The existing page feedback owner handles callback failure.
+
+**Positive example:**
+
+```ts
+onCandidateSelected(async (candidateId) => {
+  try {
+    detail.value = await getCandidate(candidateId)
+  } catch (error) {
+    Message.error(error.message)
+  }
+})
+```
+
+**Negative example:**
+
+```ts
+try {
+  onCandidateSelected(async (candidateId) => {
+    detail.value = await getCandidate(candidateId)
+  })
 } catch (error) {
   Message.error(error.message)
 }

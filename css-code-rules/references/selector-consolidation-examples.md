@@ -30,15 +30,17 @@ Consolidate it beneath its actual DOM parent, preserving the DOM hierarchy:
 Do not separate the same selector by declaration category:
 
 ```less
-.talent-card-header {
-  padding: 12px 16px;
-}
-.talent-card-header {
-  border-bottom: 1px solid #dcdfe6;
-}
-.talent-card-header {
-  display: flex;
-  align-items: center;
+.talent-card {
+  .talent-card-header {
+    padding: 12px 16px;
+  }
+  .talent-card-header {
+    border-bottom: 1px solid #dcdfe6;
+  }
+  .talent-card-header {
+    display: flex;
+    align-items: center;
+  }
 }
 ```
 

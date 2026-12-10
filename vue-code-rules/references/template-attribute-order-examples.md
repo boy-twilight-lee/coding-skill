@@ -105,6 +105,10 @@ The same attributes are interleaved here:
 
 ## Scenario 3: Preserve Spread Override Order
 
+Shared context: `defaults.name` differs from `userName`. The explicit name must win in both versions; only binding order changes.
+
+**Positive example:**
+
 The explicit name must retain its position after defaults to override the spread value. v-show has the same leading priority as v-if:
 
 ```vue
@@ -118,6 +122,18 @@ The explicit name must retain its position after defaults to override the spread
 ```
 
 Moving :name before the spread reverses that override. Inspect overlapping keys and listeners before any order-sensitive movement.
+
+**Negative example:**
+
+```vue
+<user-card
+  v-show="visible"
+  :name="userName"
+  v-bind="defaults"
+  icon="icon-user"
+  @select="handleSelect"
+/>
+```
 
 ## Review Checklist
 

@@ -104,6 +104,8 @@ onMounted(async () => {
 
 Include a timing explanation only when a real dependency supports it:
 
+For the following variant, the verified implementation of `loadCandidates` reads the mounted table's measured size before building its request. Do not copy that timing claim to a loader with no DOM dependency.
+
 ```ts
 // 挂载后读取表格尺寸并加载候选人，确保请求使用已渲染的布局信息。
 onMounted(async () => {
@@ -143,6 +145,8 @@ onMounted(async () => {
 
 Do not introduce region or rendering-rule comments even in a multi-region template. The state and actions are documented in the script under the shared reference; that requirement does not extend to template comments.
 
+**Positive example:**
+
 ```vue
 <template>
   <div class="candidate-page">
@@ -153,6 +157,17 @@ Do not introduce region or rendering-rule comments even in a multi-region templa
     <candidate-pagination v-if="total > 0" v-model="pageNumber" :total="total" />
   </div>
 </template>
+```
+
+**Negative example:**
+
+This replaces only the result branch above; the newly added narration is prohibited even though the nodes are unchanged:
+
+```vue
+<!-- 候选人加载与空状态。 -->
+<candidate-list-skeleton v-if="loading" />
+<candidate-list v-else-if="candidates.length" :candidates="candidates" />
+<candidate-empty v-else />
 ```
 
 ## Review Checklist

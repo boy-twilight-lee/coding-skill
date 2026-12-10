@@ -42,6 +42,18 @@ export { default as CandidateCard } from './candidate-card'
 
 This aggregate entry does not replace the child owner's `index.ts`. Keep component setup and other implementation in their owning modules. `styles/index.less` imports styles rather than re-exporting TypeScript modules.
 
+**Negative example — implementation and initialization in the barrel:**
+
+For the same `CandidateCard` public export, adding unrelated initialization broadens the entry's responsibility:
+
+```ts
+export { default as CandidateCard } from './candidate-card'
+const selection = new Set<string>()
+export const selectCandidate = (id: string) => selection.add(id)
+```
+
+Keep state and actions in their actual owner; re-export them only when the public contract needs them.
+
 ## Review Checklist
 
 - Cross-module consumers use configured aliases and public entries.

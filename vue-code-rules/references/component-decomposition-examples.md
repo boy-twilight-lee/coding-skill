@@ -19,15 +19,19 @@ For component names, allowed directories, style-file forms, and public export pl
 
 For example, a detail page may keep coordination in its SFC, move summary/chart UI into children, and move query and selection workflows into separate hooks:
 
+**Positive example:**
+
 ```text
 exam-detail/
 |-- component/
+|   |-- index.ts
 |   |-- statistics-summary.vue
 |   `-- statistics-chart/
 |       |-- index.vue
 |       |-- index.ts
 |       `-- index.less
 |-- hooks/
+|   |-- index.ts
 |   |-- useExamQuery.ts
 |   `-- useExamSelection.ts
 |-- index.less
@@ -36,6 +40,47 @@ exam-detail/
 ```
 
 The summary remains a simple private child. The chart uses directory form because it owns an extracted stylesheet; its stylesheet and the parent's stylesheet have different owners. Keep compiler macros and simple UI coordination in the owning SFC. Hooks must not become a module-level singleton or a single catch-all replacement for the entire script. Expose only submodules with real external consumers through the owner entry; local siblings can keep appropriate direct local imports.
+
+**Negative example — arbitrary slicing of the same page:**
+
+```text
+exam-detail/
+|-- component/
+|   |-- index.ts
+|   |-- part-one.vue
+|   `-- part-two.vue
+|-- hooks/
+|   |-- index.ts
+|   `-- useEverything.ts
+|-- index.ts
+`-- index.vue
+```
+
+This version divides by line count while keeping querying, selection, and lifecycle coordination in one catch-all hook. Reaching 1000 lines is not the only split trigger.
+
+## Scenario 2: Preserve Per-Instance State During Extraction
+
+Both fragments belong to `hooks/useExamSelection.ts`; two mounted detail pages must have independent selections. Vue API auto-import coverage is verified.
+
+**Positive example:**
+
+```ts
+export const useExamSelection = () => {
+  const selectedIds = ref<string[]>([])
+  return { selectedIds }
+}
+```
+
+**Negative example:**
+
+```ts
+const selectedIds = ref<string[]>([])
+export const useExamSelection = () => {
+  return { selectedIds }
+}
+```
+
+Moving state above the factory silently makes both pages share it. Keep related watchers and cleanup inside the owning setup execution as well.
 
 ## Review Checklist
 

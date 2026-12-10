@@ -159,18 +159,22 @@ if (nextValue < anchorValue) {
 Do not narrate calls and assignments instead of explaining their cohesive business rule:
 
 ```ts
-// 保存候选人，并将服务端校验错误交给调用方继续处理。
-const submitCandidate = async () => {
+// 保存当前候选人并更新页面详情；失败时保留原详情供用户重试。
+const saveCurrentCandidate = async () => {
   try {
-    // 构建候选人载荷。
-    const payload = buildCandidatePayload(form)
-    // 调用候选人保存接口。
-    return await saveCandidate(payload)
+    // 调用 validate。
+    if (!(await formRef.value.validate())) return
+    saving.value = true
+    // 调用 saveCandidate。
+    const candidate = await saveCandidate(buildCandidatePayload(form))
+    // 给 detail 赋值。
+    detail.value = candidate
   } catch (error) {
-    // 调用字段错误整理函数。
-    normalizeFieldErrors(error)
-    // 抛出错误。
-    throw error
+    // 调用 Message.error。
+    Message.error(error.message)
+  } finally {
+    // 把 saving 设为 false。
+    saving.value = false
   }
 }
 ```

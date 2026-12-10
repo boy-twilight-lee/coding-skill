@@ -11,18 +11,18 @@ Owns Core Rule 10.
 ### Positive example 1: Contiguous declarations and DOM branches
 
 ```less
-.cand-card {
+.candidate-card {
   padding: 16px;
   background: #fff;
-  .cand-card-header {
+  .candidate-card-header {
     height: 40px;
     display: flex;
     align-items: center;
-    .cand-card-title {
+    .candidate-card-title {
       font-weight: 600;
     }
   }
-  .cand-card-body {
+  .candidate-card-body {
     padding: 12px 0;
   }
 }
@@ -31,14 +31,14 @@ Owns Core Rule 10.
 ### Positive example 2: Contiguous pseudo and state branches
 
 ```less
-.cand-card {
+.candidate-card {
   cursor: pointer;
   border: 1px solid #dcdfe6;
   transition: border-color 160ms ease, box-shadow 160ms ease;
   &:hover {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
-  &.cand-card-active {
+  &.candidate-card-active {
     border-color: #409eff;
   }
 }
@@ -49,7 +49,7 @@ Owns Core Rule 10.
 Assume the library DOM is verified to match this hierarchy.
 
 ```less
-.cand-form {
+.candidate-form {
   &:deep(.el-input) {
     .el-input__wrapper {
       padding: 0 12px;
@@ -69,7 +69,7 @@ Assume the library DOM is verified to match this hierarchy.
 ### Positive example 4: Contiguous mixin definitions and consumers
 
 ```less
-.cand-row {
+.candidate-row {
   display: flex;
   gap: 8px;
   .center() {
@@ -77,12 +77,12 @@ Assume the library DOM is verified to match this hierarchy.
     align-items: center;
     justify-content: center;
   }
-  .cand-row-avatar {
+  .candidate-row-avatar {
     height: 32px;
     width: 32px;
     .center();
   }
-  .cand-row-action {
+  .candidate-row-action {
     cursor: pointer;
     height: 32px;
     width: 32px;
@@ -106,20 +106,20 @@ Assume the library DOM is verified to match this hierarchy.
 **Negative example:**
 
 ```less
-.cand-card {
+.candidate-card {
 
   padding: 16px;
 
 
   display: flex;
 
-  .cand-card-title {
+  .candidate-card-title {
 
     font-weight: 600;
 
   }
 
-  .cand-card-desc {
+  .candidate-card-desc {
     line-height: 24px;
   }
 

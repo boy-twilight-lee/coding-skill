@@ -10,27 +10,22 @@ The examples demonstrate preprocessor nesting. For native CSS, choose the implem
 
 ## Scenario 1: Consolidate Deep Library Selectors
 
-Situation: several Arco Table descendants share an `.arco-table` ancestor.
+Shared context: in the verified library version, the relevant input tree is `.el-input > .el-input__wrapper > .el-input__inner`, below the business root `.profile-form`. The inner input is not a direct child of `.el-input`. All variants below target that same tree; unrelated library branches are omitted.
 
 **Positive example:**
 
 Put `:deep` on the nearest useful shared library root, then nest all descendants, pseudo-classes, and pseudo-elements beneath their owners:
 
 ```less
-.result-table {
-  &:deep(.arco-table) {
-    .arco-table-container {
-      width: 100%;
-    }
-    .arco-table-th {
-      &:first-child {
-        border-radius: 8px 0 0 8px;
+.profile-form {
+  &:deep(.el-input) {
+    .el-input__wrapper {
+      padding: 0 12px;
+      &:hover {
+        box-shadow: 0 0 0 1px #409eff inset;
       }
-      &::before {
-        display: none;
-      }
-      .arco-table-cell {
-        min-height: 40px;
+      .el-input__inner {
+        height: 36px;
       }
     }
   }
@@ -55,9 +50,9 @@ Sibling deep blocks are valid when no suitable shared library-owned ancestor exi
 Do not use an empty deep wrapper:
 
 ```less
-.result-table {
+.profile-form {
   &:deep() {
-    .arco-table-th {
+    .el-input__wrapper {
     }
   }
 }
@@ -66,12 +61,15 @@ Do not use an empty deep wrapper:
 Do not repeat `:deep` for descendants that share the same library root:
 
 ```less
-.result-table {
-  &:deep(.arco-table-container) {
+.profile-form {
+  &:deep(.el-input__wrapper) {
+    padding: 0 12px;
+    &:hover {
+      box-shadow: 0 0 0 1px #409eff inset;
+    }
   }
-  &:deep(.arco-table-th) {
-  }
-  &:deep(.arco-table-cell) {
+  &:deep(.el-input__inner) {
+    height: 36px;
   }
 }
 ```
@@ -79,8 +77,8 @@ Do not repeat `:deep` for descendants that share the same library root:
 Do not flatten or combine deep selectors outside the business root:
 
 ```less
-.result-table:deep(.arco-table-cell),
-.result-table:deep(.arco-table-th) {
+.profile-form:deep(.el-input__wrapper),
+.profile-form:deep(.el-input__inner) {
 }
 ```
 

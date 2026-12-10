@@ -67,6 +67,8 @@ Do not choose Grid for the same one-dimensional row:
 
 ## Scenario 2: Choose Clipping or Scrolling on the Flexible Item
 
+Shared DOM for both variants: `.map-edit` directly owns `.map-edit-content`. The host constrains the editor height; there is no inner scroll owner. Replace only the content's overflow value when choosing between the two stated requirements.
+
 Situation: the existing column editor has a host-constrained height, and `.map-edit-content` is its flexible child. Its content-based automatic minimum must not force it beyond the remaining space.
 
 **Positive example: clipping on the item itself**
@@ -100,6 +102,21 @@ When the same item should expose its overflowing content through scrolling, use 
 ```
 
 Both cases permit the item's automatic main-axis minimum to have a zero used value. Choose by the required user-visible overflow behavior. The same mechanism applies in a row's main axis.
+
+**Negative example for the scrolling requirement:**
+
+```less
+.map-edit {
+  display: flex;
+  flex-direction: column;
+  .map-edit-content {
+    overflow: hidden;
+    flex: 1;
+  }
+}
+```
+
+This is valid for clipping but wrong when users must scroll this item's content. The sizing effect alone does not decide the interaction requirement.
 
 ## Scenario 3: Preserve an Existing Inner Scroll Owner
 
@@ -172,6 +189,36 @@ Do not introduce the analogous row boilerplate solely because an item uses `flex
   }
 }
 ```
+
+## Scenario 4: Retain a Demonstrated Zero-Minimum Exception
+
+The verified row requires its flexible content to shrink below its min-content width while an existing absolutely positioned suggestion panel remains visible outside it. No inner scroll owner or clipping is permitted; the existing DOM and positioning are unchanged. These fragments show the affected root and child only.
+
+**Positive example:**
+
+```less
+.map-pane {
+  display: flex;
+  .map-pane-content {
+    min-width: 0;
+    flex: 1;
+  }
+}
+```
+
+**Negative example:**
+
+```less
+.map-pane {
+  display: flex;
+  .map-pane-content {
+    overflow: hidden;
+    flex: 1;
+  }
+}
+```
+
+The negative version clips the required suggestion panel. This concrete exception does not make zero minimums routine boilerplate.
 
 ## Review Checklist
 

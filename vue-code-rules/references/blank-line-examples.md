@@ -65,6 +65,8 @@ The blank lines pad template edges and split one conditional result group:
 ```vue
 <template>
 
+  <question-filters v-model="filters" />
+
   <question-list v-if="questions.length" :questions="questions" />
 
   <question-empty v-else />

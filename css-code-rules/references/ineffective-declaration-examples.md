@@ -36,7 +36,7 @@ The following values are examples to inspect, not universal defaults or a projec
 
 ## Scenario 1: Do Not Repeat a Matched Global Reset or Inheritance
 
-Assume the project already has the following active global reset and body typography. These literal values are hypothetical evidence for this example, not a required project reset or universal browser defaults. The target `.cand-card` is a normal div inheriting body typography.
+Assume the project already has the following active global reset and body typography. These literal values are hypothetical evidence for this example, not a required project reset or universal browser defaults. The target `.candidate-card` is a normal div inheriting body typography.
 
 ```less
 * {
@@ -57,7 +57,7 @@ body {
 Do not copy the matched reset and inherited values into the component:
 
 ```less
-.cand-card {
+.candidate-card {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -74,7 +74,7 @@ Do not copy the matched reset and inherited values into the component:
 Keep only the card-specific radius that changes the result:
 
 ```less
-.cand-card {
+.candidate-card {
   border-radius: 8px;
 }
 ```
@@ -88,7 +88,7 @@ Assume a normal block-level div whose matched rules and required states already 
 **Negative example:**
 
 ```less
-.cand-panel {
+.candidate-panel {
   position: static;
   float: none;
   clear: none;
@@ -110,7 +110,7 @@ Assume a normal block-level div whose matched rules and required states already 
 **Positive example:**
 
 ```less
-.cand-panel {
+.candidate-panel {
   padding: 12px;
 }
 ```
@@ -119,13 +119,13 @@ Do not add default-valued declarations to make the block look complete. If a pro
 
 ## Scenario 3: Remove Properties Inapplicable to the Layout Context
 
-Assume `.cand-card-title` is a normal static-positioned block div directly inside `.cand-card`; neither is a flex/grid container and the title is not a replaced element. The component needs only 8px title padding.
+Assume `.candidate-card-title` is a normal static-positioned block div directly inside `.candidate-card`; neither is a flex/grid container and the title is not a replaced element. The component needs only 8px title padding.
 
 **Negative example:**
 
 ```less
-.cand-card {
-  .cand-card-title {
+.candidate-card {
+  .candidate-card-title {
     top: 0;
     left: 0;
     z-index: 1;
@@ -142,14 +142,58 @@ Assume `.cand-card-title` is a normal static-positioned block div directly insid
 **Positive example:**
 
 ```less
-.cand-card {
-  .cand-card-title {
+.candidate-card {
+  .candidate-card-title {
     padding: 8px;
   }
 }
 ```
 
 The offsets and z-index do not apply to this static non-flex/grid item; flex/grid placement, vertical-align, and object-fit also have no effect on this ordinary block div. Other formatting contexts can make these properties valid, so judge the actual element rather than banning the property name.
+
+## Scenario 4: Remove Overwritten Declarations, Preserve Real Overrides
+
+The base card requires 12px padding on every side. The earlier longhand is unconditionally overwritten and has no fallback role.
+
+**Positive example:**
+
+```less
+.candidate-card {
+  padding: 12px;
+}
+```
+
+**Negative example:**
+
+```less
+.candidate-card {
+  padding-left: 8px;
+  padding: 12px;
+}
+```
+
+Now consider a different, explicit requirement: a compact card must have zero padding, overriding that base. A value of zero is not automatically redundant.
+
+**Positive example:**
+
+```less
+.candidate-card {
+  padding: 12px;
+  &.candidate-card-compact {
+    padding: 0;
+  }
+}
+```
+
+**Negative example:**
+
+Deleting the compact override changes the required state:
+
+```less
+.candidate-card {
+  padding: 12px;
+}
+```
 
 ## Review Checklist
 

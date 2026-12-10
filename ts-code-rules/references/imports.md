@@ -70,6 +70,27 @@ import { saveCandidate, type CandidatePayload } from '@/apis'
 
 The combined declaration stays in the internal runtime group because it imports an API function. Verify active tooling when compatibility is uncertain; an unavoidable explicit type-import requirement is an exception, not the normal example or a reason to add type-only lines proactively.
 
+## Scenario 3: Keep a Verified Tooling Exception Minimal
+
+The active project enables `verbatimModuleSyntax`, and `CandidatePayload` is a type-only export. A standard value import fails this target's compiler check. Keep the existing configuration; this is the smallest permitted exception, not the default for other projects.
+
+**Positive example:**
+
+```ts
+import type { CandidatePayload } from '@/apis'
+import { saveCandidate } from '@/apis'
+```
+
+**Negative example:**
+
+Under that verified configuration, blindly applying the normal combined form is invalid:
+
+```ts
+import { CandidatePayload, saveCandidate } from '@/apis'
+```
+
+Report the configuration conflict. Inline `type` modifiers remain prohibited by this skill. For the ordinary configuration in Scenario 2, its opposite decision still applies.
+
 ## Review Checklist
 
 - Standard imports are the default; types and values from the same source share one declaration.

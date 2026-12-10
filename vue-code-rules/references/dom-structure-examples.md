@@ -40,20 +40,20 @@ Use common elements for business and page layout. Without an explicit accessibil
 <div class="user-card">
   <span class="user-card-name">{{ user.name }}</span>
   <i class="user-card-status-icon" />
+  <button type="button" class="user-card-action" @click="openUserDetail">查看详情</button>
 </div>
 ```
 
 **Negative example:**
 
-A clickable div does not replace the required native button behavior; prohibited landmark/sectioning containers are not a layout alternative. The native button is shown in Scenario 3.
+A clickable div does not replace the required native button behavior; prohibited landmark/sectioning containers are not a layout alternative. Keep the same user name, icon, and detail action when comparing the tag choices:
 
 ```vue
-<div class="user-card-action" @click="openUserDetail">View details</div>
-<main class="article-page">
-  <article>
-    <span>{{ article.title }}</span>
-  </article>
-</main>
+<section class="user-card">
+  <span class="user-card-name">{{ user.name }}</span>
+  <i class="user-card-status-icon" />
+  <div class="user-card-action" @click="openUserDetail">查看详情</div>
+</section>
 ```
 
 ## Scenario 3: Keep Accessibility Attributes Within the User's Request

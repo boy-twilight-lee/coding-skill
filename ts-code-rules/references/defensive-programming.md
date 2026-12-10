@@ -1,6 +1,6 @@
 # Defensive Programming and Interaction State
 
-Owns Core Rule 10. Parameter contracts and validation ownership belong to [Abstraction and Cleanup](abstraction-and-cleanup.md); exception handling follows [Async and Try/Catch](async-and-try-catch.md).
+Owns Core Rule 9. Parameter contracts and validation ownership belong to [Abstraction and Cleanup](abstraction-and-cleanup.md); exception handling follows [Async and Try/Catch](async-and-try-catch.md).
 
 ## Mandatory Rules
 
@@ -37,6 +37,42 @@ Unless a scenario states otherwise, its TypeScript uses this shared template. La
 For these examples, the actual loading implementation has been verified to block all relevant interaction paths in the covered region. Search, pagination, editing, and both save buttons are covered; save controls exist only with a task and pass that task directly. There are no other programmatic/timer callers or pending triggers that bypass the control, and no requirement to keep querying while loading. A visual spinner or overlay alone does not prove these conditions in another implementation; inspect its behavior and callers rather than adding duplicate restrictions by default.
 
 The page owns feedback through its existing `Message` API without upstream duplication. No persistent failure UI, automatic recovery, stale side-effect suppression, or request cancellation is required unless a scenario says so. Request functions can reject. The owner supplies the API functions, types, params, and refs, and Vue APIs have verified auto-import coverage. Examples omit nonessential comments under the skill's presentation policy.
+
+## Shared Business Implementations
+
+These are the positive implementations reused by the numbered scenarios. They belong to the same owner as the shared template, not a new utility module. A scenario replaces only the named handler or control; do not combine its negative variant with the baseline. The complete try/catch/finally stays visible here so reuse does not hide failure ownership.
+
+### Shared Save Implementation
+
+```ts
+const save = async (currentTask: TaskDetail) => {
+  loading.value = true
+  try {
+    await saveTask(currentTask.id, currentTask)
+    Message.success('保存成功')
+  } catch (error) {
+    Message.error(error.message)
+  } finally {
+    loading.value = false
+  }
+}
+```
+
+### Shared Query Implementation
+
+```ts
+const loadTasks = async () => {
+  loading.value = true
+  try {
+    const { data } = await getTasks(params)
+    tasks.value = data.records
+  } catch (error) {
+    Message.error(error.message)
+  } finally {
+    loading.value = false
+  }
+}
+```
 
 ## Scenario 1: Match the Blocking Scope to the Requirement
 
@@ -106,19 +142,7 @@ Use the shared template. Its task branch and direct argument supply the task; it
 
 **Positive example:**
 
-```ts
-const save = async (currentTask: TaskDetail) => {
-  loading.value = true
-  try {
-    await saveTask(currentTask.id, currentTask)
-    Message.success('保存成功')
-  } catch (error) {
-    Message.error(error.message)
-  } finally {
-    loading.value = false
-  }
-}
-```
+Use the [shared save implementation](#shared-save-implementation) unchanged; it already preserves handling and restoration.
 
 **Negative example:**
 
@@ -148,19 +172,7 @@ Use the shared template with both save buttons. They are blocked together by the
 
 **Positive example:**
 
-```ts
-const save = async (currentTask: TaskDetail) => {
-  loading.value = true
-  try {
-    await saveTask(currentTask.id, currentTask)
-    Message.success('保存成功')
-  } catch (error) {
-    Message.error(error.message)
-  } finally {
-    loading.value = false
-  }
-}
-```
+Use the [shared save implementation](#shared-save-implementation) unchanged; it already preserves handling and restoration.
 
 **Negative example:**
 
@@ -212,19 +224,7 @@ Use the shared template. Querying pauses search and pagination, and no overlappi
 
 **Positive example:**
 
-```ts
-const loadTasks = async () => {
-  loading.value = true
-  try {
-    const { data } = await getTasks(params)
-    tasks.value = data.records
-  } catch (error) {
-    Message.error(error.message)
-  } finally {
-    loading.value = false
-  }
-}
-```
+Use the [shared query implementation](#shared-query-implementation) unchanged; it already preserves data, feedback ownership, and restoration.
 
 **Negative example:**
 
@@ -259,19 +259,7 @@ Use the shared template. The request only updates component-private data; no sta
 
 **Positive example:**
 
-```ts
-const loadTasks = async () => {
-  loading.value = true
-  try {
-    const { data } = await getTasks(params)
-    tasks.value = data.records
-  } catch (error) {
-    Message.error(error.message)
-  } finally {
-    loading.value = false
-  }
-}
-```
+Use the [shared query implementation](#shared-query-implementation) unchanged; it already preserves data, feedback ownership, and restoration.
 
 **Negative example:**
 
@@ -302,19 +290,7 @@ Use the shared template. The page owns feedback and has no persistent failure-pa
 
 **Positive example:**
 
-```ts
-const loadTasks = async () => {
-  loading.value = true
-  try {
-    const { data } = await getTasks(params)
-    tasks.value = data.records
-  } catch (error) {
-    Message.error(error.message)
-  } finally {
-    loading.value = false
-  }
-}
-```
+Use the [shared query implementation](#shared-query-implementation) unchanged; it already preserves data, feedback ownership, and restoration.
 
 **Negative example:**
 
@@ -356,19 +332,7 @@ Use the shared template. Save failure requires feedback and preservation of the 
 
 **Positive example:**
 
-```ts
-const save = async (currentTask: TaskDetail) => {
-  loading.value = true
-  try {
-    await saveTask(currentTask.id, currentTask)
-    Message.success('保存成功')
-  } catch (error) {
-    Message.error(error.message)
-  } finally {
-    loading.value = false
-  }
-}
-```
+Use the [shared save implementation](#shared-save-implementation) unchanged; it already preserves handling and restoration.
 
 **Negative example:**
 
@@ -398,19 +362,7 @@ Use the shared template. The request can reject, and page loading must end on bo
 
 **Positive example:**
 
-```ts
-const save = async (currentTask: TaskDetail) => {
-  loading.value = true
-  try {
-    await saveTask(currentTask.id, currentTask)
-    Message.success('保存成功')
-  } catch (error) {
-    Message.error(error.message)
-  } finally {
-    loading.value = false
-  }
-}
-```
+Use the [shared save implementation](#shared-save-implementation) unchanged; it already preserves handling and restoration.
 
 **Negative example:**
 
@@ -426,6 +378,86 @@ const save = async (currentTask: TaskDetail) => {
 ```
 
 Keep genuinely required business validation and feedback/propagation contracts as well. User cancellation and request cancellation follow their verified contracts instead of becoming ordinary failure toasts.
+
+## Scenario 11: Protect an Actual Overlapping Search
+
+This scenario replaces the shared template's blocking requirement: live search must stay interactive while requests run, and the latest keyword must own results and loading. The request cannot be cancelled. `requestId` belongs to this page instance; it is not module-level shared state. This verified requirement justifies sequencing.
+
+**Positive example:**
+
+```ts
+let requestId = 0
+const searchTasks = async (keyword: string) => {
+  const currentRequest = ++requestId
+  loading.value = true
+  try {
+    const { data } = await getTasks({ keyword })
+    if (currentRequest !== requestId) return
+    tasks.value = data.records
+  } catch (error) {
+    if (currentRequest === requestId) Message.error(error.message)
+  } finally {
+    if (currentRequest === requestId) loading.value = false
+  }
+}
+```
+
+**Negative example:**
+
+Removing all sequencing here lets an old response replace the latest results, report an obsolete failure, or clear loading while the latest request is pending:
+
+```ts
+const searchTasks = async (keyword: string) => {
+  loading.value = true
+  try {
+    const { data } = await getTasks({ keyword })
+    tasks.value = data.records
+  } catch (error) {
+    Message.error(error.message)
+  } finally {
+    loading.value = false
+  }
+}
+```
+
+This exception does not change Scenario 6: its verified shared control prevents overlap, so it keeps the direct query.
+
+## Scenario 12: Guard a Concrete Stale Side Effect
+
+This separate action must not open a task window after the page has been left. It does not require suppressing ordinary failure feedback or every private ref assignment. Vue APIs are auto-imported, `getTaskUrl` can reject, and the page remains the single feedback owner. The lifetime flag belongs to the current setup execution.
+
+**Positive example:**
+
+```ts
+let active = true
+onScopeDispose(() => {
+  active = false
+})
+const openTask = async (currentTask: TaskDetail) => {
+  try {
+    const url = await getTaskUrl(currentTask.id)
+    if (!active) return
+    openTaskWindow(url)
+  } catch (error) {
+    Message.error(error.message)
+  }
+}
+```
+
+**Negative example:**
+
+```ts
+const openTask = async (currentTask: TaskDetail) => {
+  try {
+    const url = await getTaskUrl(currentTask.id)
+    openTaskWindow(url)
+  } catch (error) {
+    Message.error(error.message)
+  }
+}
+```
+
+The single check protects the required side effect. Its necessity does not justify copying `active` checks into unrelated success/catch/finally stages.
 
 ## Review Checklist
 

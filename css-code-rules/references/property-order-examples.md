@@ -90,7 +90,7 @@ Overflow belongs with sizing and clipping; text-overflow and white-space stay wi
 **Positive example:**
 
 ```less
-.cand-name {
+.candidate-name {
   width: 180px;
   overflow: hidden;
   font-size: 16px;
@@ -108,7 +108,7 @@ For a replaced element such as img, group dimensions with object fitting before 
 **Positive example:**
 
 ```less
-.cand-img {
+.candidate-img {
   height: 96px;
   width: 144px;
   object-fit: cover;
@@ -169,6 +169,56 @@ Assume header and body are direct DOM children of cx-container. Define the commo
 ```
 
 The same properties as Scenario 1 are interleaved across categories. Reorder them as in Scenario 1 without changing their values.
+
+## Scenario 7: Keep Mixin Calls after Ordinary Declarations
+
+Reuse the `.center()` definition and DOM from Scenario 5. These fragments replace only its header branch.
+
+**Positive example:**
+
+```less
+.cx-container-header {
+  height: 40px;
+  background: #f5f7fa;
+  .center();
+}
+```
+
+**Negative example:**
+
+```less
+.cx-container-header {
+  height: 40px;
+  .center();
+  background: #f5f7fa;
+}
+```
+
+The mixin's emitted layout properties do not authorize interleaving calls with ordinary declarations.
+
+## Scenario 8: Preserve Shorthand Precedence
+
+The button requires 12px padding on three sides and 24px on the left. Both declarations belong to the same spacing group; do not alphabetize them.
+
+**Positive example:**
+
+```less
+.map-btn {
+  padding: 12px;
+  padding-left: 24px;
+}
+```
+
+**Negative example:**
+
+```less
+.map-btn {
+  padding-left: 24px;
+  padding: 12px;
+}
+```
+
+The negative version overwrites the required left padding. Active Stylelint conflicts must be reported instead of silently changing the layout.
 
 ## Review Checklist
 

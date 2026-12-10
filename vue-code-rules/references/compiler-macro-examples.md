@@ -12,6 +12,8 @@ For the runtime import prerequisites in these examples, read Core Rule 6's [Auto
 
 ## Scenario 1: Order Macros and Handle Async Exposure
 
+Shared context: Vue/compiler support for these macros is verified, runtime auto-import coverage is not verified, and the owner supplies `Message`. Both request functions can reject; the page owns feedback without upstream duplication. The examples preserve [Async and Try/Catch](../../ts-code-rules/references/async-and-try-catch.md) while changing macro placement only.
+
 **Positive example without top-level await:**
 
 Macros except defineExpose precede runtime logic, with defineModel after defineSlots. Keep the one-use load inline in onMounted rather than creating a pass-through method. The callback's await is not top-level, so defineExpose remains last. The example assumes Vue/compiler support for the macros used and no verified runtime auto-import coverage.
@@ -28,7 +30,11 @@ const slots = defineSlots<{ default(): unknown }>()
 const visible = defineModel<boolean>('visible', { default: false })
 
 onMounted(async () => {
-  await getCandidate(props.candidateId)
+  try {
+    await getCandidate(props.candidateId)
+  } catch (error) {
+    Message.error(error.message)
+  }
 })
 
 defineExpose({ visible })
@@ -49,7 +55,11 @@ const candidateName = ref('')
 
 defineExpose({ candidateName })
 
-candidateName.value = await loadCandidateName(props.candidateId)
+try {
+  candidateName.value = await loadCandidateName(props.candidateId)
+} catch (error) {
+  Message.error(error.message)
+}
 </script>
 ```
 
@@ -75,9 +85,57 @@ onMounted(() => {
 
 defineExpose({ visible })
 onMounted(async () => {
-  await getCandidate(props.candidateId)
+  try {
+    await getCandidate(props.candidateId)
+  } catch (error) {
+    Message.error(error.message)
+  }
 })
 </script>
+```
+
+## Scenario 2: Compare Exposure Timing and Receiver Names
+
+The following additional pairs replace only the relevant portion of the shared script.
+
+**Positive example — expose initialized bindings before suspension:**
+
+```ts
+const candidateName = ref('')
+defineExpose({ candidateName })
+try {
+  candidateName.value = await loadCandidateName(props.candidateId)
+} catch (error) {
+  Message.error(error.message)
+}
+```
+
+**Negative example — expose after suspension:**
+
+```ts
+const candidateName = ref('')
+try {
+  candidateName.value = await loadCandidateName(props.candidateId)
+} catch (error) {
+  Message.error(error.message)
+}
+defineExpose({ candidateName })
+```
+
+**Positive example — required receivers:**
+
+```ts
+const props = withDefaults(defineProps<{ title?: string }>(), { title: '' })
+const emits = defineEmits<{ saved: [] }>()
+const slots = defineSlots<{ default(): unknown }>()
+```
+
+**Negative example — aliases for the same contracts:**
+
+```ts
+const options = withDefaults(defineProps<{ title?: string }>(), { title: '' })
+const emit = defineEmits<{ saved: [] }>()
+const contentSlots = defineSlots<{ default(): unknown }>()
 ```
 
 ## Review Checklist

@@ -46,11 +46,15 @@ Do not split the same element's sources across attributes:
 
 ```vue
 <div
-  class="candidate-card candidate-card-compact"
-  :class="{
-    'candidate-card-active': active,
-    'candidate-card-disabled': disabled
-  }"
+  class="candidate-card"
+  :class="[
+    densityClass,
+    {
+      'candidate-card-active': active,
+      'candidate-card-disabled': disabled,
+      'candidate-card-loading': loading
+    }
+  ]"
 />
 ```
 
@@ -58,7 +62,7 @@ Do not concatenate them into a long string:
 
 ```vue
 <div
-  :class="`candidate-card candidate-card-${density} ${active ? 'candidate-card-active' : ''} ${disabled ? 'candidate-card-disabled' : ''}`"
+  :class="`candidate-card ${densityClass} ${active ? 'candidate-card-active' : ''} ${disabled ? 'candidate-card-disabled' : ''} ${loading ? 'candidate-card-loading' : ''}`"
 />
 ```
 

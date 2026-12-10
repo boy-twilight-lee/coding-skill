@@ -60,6 +60,9 @@ Do not make the ordinary component root global:
 ```vue
 <style lang="less">
 .talent-select {
+  .talent-select-title {
+    color: #303133;
+  }
 }
 </style>
 ```
@@ -77,6 +80,7 @@ For one scoped stylesheet, keep both files beside each other:
 ```text
 talent-card/
 |-- index.vue
+|-- index.ts
 `-- index.less
 ```
 
@@ -106,6 +110,7 @@ When scoped and unscoped rules genuinely need separate files, isolate them by sc
 ```text
 talent-select/
 |-- index.vue
+|-- index.ts
 `-- style/
     |-- scoped.less
     `-- global.less
@@ -159,6 +164,19 @@ Do not move that same one-off form override into the global style entry `src/sty
   border-radius: 8px;
 }
 ```
+
+## Scenario 4: Apply the Extraction Boundary Exactly
+
+These counts are measured inside the inline style block using the definition above, excluding the `<style>` tags. Extract the whole block; do not pad or split it to manipulate a count.
+
+| Measured block | Positive decision | Negative decision |
+| --- | --- | --- |
+| 80 non-blank lines, no other signal | Extract to the owner's sibling stylesheet | Retain inline because the Vue file is below 1000 lines |
+| 79 non-blank lines, three groups, no maintenance issue | Inline may remain | Claim that the line threshold alone requires extraction |
+| 45 non-blank lines, four groups, depth 3 and deep overrides | Extract: both complexity signals apply | Retain inline because it has fewer than 80 lines |
+| 45 non-blank lines, four groups, only depth 3 | No mandatory trigger from these counts alone | Treat one complexity signal as two |
+
+Earlier extraction still needs a concrete maintenance reason. For private single-file children, the directory conversion in Scenario 2 is part of the same change.
 
 ## Review Checklist
 
