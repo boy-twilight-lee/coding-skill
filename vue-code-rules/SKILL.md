@@ -21,6 +21,7 @@ These rules are mandatory for changed or reviewed Vue code; existing code does n
 10. Keep each `.vue` at or below 1000 lines. Consider cohesive children for complex templates and responsibility-focused hooks for large scripts; extract styles under `css-code-rules`. Avoid arbitrary line slicing. Preserve state/lifecycle ownership, component contracts, and style scope, and update public entries, consumers, and component discovery.
 11. Every `provide`/`inject` scenario must follow the complete fixed context pattern, regardless of depth or value count. The owner-scoped `use**Context` facade returns only `provide()` and `inject()`. Keep business initialization in a private `create**Context` function called only by `provide()`, provide and return the same complete context object, and inject without a default value; throw when no provider exists. Infer TypeScript context types from the factory with `ReturnType`. Each owner provides once; descendants inject.
 12. In templates, access declared props by their bare names. Prohibit `props.xxx` unless that specific prop name conflicts with a variable defined in the script; use `props.xxx` only for the conflicting prop. Keep script-side prop access and the required `props` macro receiver unchanged.
+13. Use `ref` / `reactive` for ordinary business state such as lists, details, forms, and progress. Do not use `shallowRef` / `shallowReactive` for speculative performance optimization; API origin, read-only display, or whole-value replacement is not a reason. Consider `shallowRef` only for Vue component instance references whose changes genuinely need to be watched. Do not add a watcher merely to justify using it.
 
 ## Required Reference Loading
 
@@ -38,6 +39,7 @@ After repository inspection and before implementation or review decisions, open 
 - Rule 10: Read [Component Decomposition Examples](references/component-decomposition-examples.md) for file-size limits, split decisions, or post-split checks.
 - Rule 11: Read [Provide/Inject Context Pattern](references/complex-component-context-examples.md) for every provide/inject implementation or review; follow its complete fixed example.
 - Rule 12: Read [Template Prop Access Examples](references/template-prop-access-examples.md) for template prop access, bare prop names, or script-variable name conflicts.
+- Rule 13: Read [Reactivity API Examples](references/reactivity-api-examples.md) when selecting `ref`, `reactive`, `shallowRef`, or `shallowReactive`, or watching component instance references.
 
 ## Working Process
 

@@ -6,9 +6,9 @@
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------: |
 | [command-execution-rules](command-execution-rules/SKILL.md) | 执行命令或编写自动化时，选择直接命令或 Python 编排，规范参数安全、工作目录、输出编码、超时处理和失败报告。                                                                                  |                 1.22k / 2.42k |
 | [ts-code-rules](ts-code-rules/SKILL.md)                     | 约束 TypeScript、TSX 和 Vue TS 脚本的改动范围、源码分层、公共入口、导入、抽象与清理、参数校验归属、中文业务注释、空行、异步异常，以及逻辑和 UI 的重复防御。                         |                1.46k / 16.98k |
-| [vue-code-rules](vue-code-rules/SKILL.md)                   | 约束 Vue 3 的 SFC 顺序、模板属性与 class 写法、自动导入、编译宏、props 访问、组件目录与拆分，以及 provide/inject 上下文模式；脚本和样式同时配合 TS、CSS 规则。                              |                1.61k / 15.56k |
+| [vue-code-rules](vue-code-rules/SKILL.md)                   | 约束 Vue 3 的 SFC 顺序、模板属性与 class 写法、自动导入、编译宏、props 访问、响应式 API 选择、组件目录与拆分，以及 provide/inject 上下文模式；脚本和样式同时配合 TS、CSS 规则。                              |                1.75k / 16.05k |
 | [css-code-rules](css-code-rules/SKILL.md)                   | 约束 CSS、Less、Sass、SCSS 和 Vue 样式块的语言选择、作用域与提取、类名、DOM 嵌套、deep、布局、冗余声明、注释、空行和属性顺序。                                                      |                1.96k / 16.54k |
-| **合计**                                                    | 四个 Skill 的文本量，按实际 token 数求和后取近似值。                                                                                                                                        |            **6.25k / 51.50k** |
+| **合计**                                                    | 四个 Skill 的文本量，按实际 token 数求和后取近似值。                                                                                                                                        |            **6.39k / 51.99k** |
 
 按 `o200k_base` 统计；入口为 `SKILL.md`，含全部引用为入口加本 Skill 的 `references/**/*.md`，1k = 1000 tokens。
 

@@ -23,8 +23,7 @@ import {
     InjectionKey,
     inject as vueInject,
     provide as vueProvide,
-    ref,
-    shallowRef
+    ref
 } from 'vue'
 import {
     StudentPanelActionKey,
@@ -45,7 +44,7 @@ const createInteractiveWorkbenchContext = () => {
     const speed = ref(1)
     const volume = ref(85)
     const questionContent = ref('')
-    const activeStudentPanel = shallowRef<StudentPanelKey>('')
+    const activeStudentPanel = ref<StudentPanelKey>('')
     const pageData = usePageData({
         initCallback() {
             digitalHuman.init()
