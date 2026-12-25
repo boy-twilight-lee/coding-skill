@@ -4,15 +4,15 @@ Owns Core Rule 8.
 
 ## Mandatory Rules
 
-1. Prefer `await` to `.then()` for ordinary asynchronous flow. A necessary condition for requiring try/catch around await is that the awaited operation can throw synchronously or reject its promise. If its implementation or documented contract confirms that neither can occur, do not use try/catch solely for that await. A success-only result type or the absence of observed failures does not establish this guarantee. When failure is possible or unverified, the await must be inside a try block with a catch in its current function, or in the module for top-level await. This includes return await and awaits inside conditions. A caller's catch or try/finally without catch is insufficient. Related awaits in one cohesive flow may share one try/catch. Keep any catch needed for other statements that can throw.
-2. When catch is required by the failure condition above, choose meaningful handling according to the operation's failure contract: use the existing feedback or recovery path when this layer owns the failure, or rethrow when failure must reach the caller. Avoid empty catches in ordinary code and examples. Allow one only when a verified contract explicitly permits ignoring the failure and an adjacent comment explains why; absence of local handling alone is insufficient. Do not invent reporting, duplicate existing feedback, or add recovery merely to fill a catch. Rethrow-only catches remain valid and must not be removed as redundant while the failure condition holds.
-3. Under this skill's guaranteed caught-error message contract, read `error.message` directly without `instanceof Error`, `typeof`, or fallback branches. This is a skill contract, not a general JavaScript guarantee; report actual compiler or upstream-contract conflicts rather than silently changing the rule.
+1. Prefer `await` for ordinary asynchronous flow. Trace who observes the result and who must handle failure. A possible rejection, a synchronous throw, or the presence of `await` alone does not require a local `catch`. Apply the same decision to `return await`, conditions, and top-level `await`. A success type alone cannot guarantee that an operation always succeeds.
+2. When the caller owns failure handling, let the original error propagate. Remove `catch (error) { throw error }` and equivalent pass-through handlers, including `.catch(error => Promise.reject(error))`. Preserve the original rejection reason, return type, and synchronous versus asynchronous error behavior. Do not silence `no-useless-catch`, invent logging, or wrap the same message in a new error to justify a catch.
+3. Keep a local `catch` for a real responsibility such as reporting a failure once, recovering, translating an error under an existing contract, or rolling back before rethrowing. Preserve cancellation semantics. Related awaits may share one handler. If no caller observes a callback's promise, ensure its failures reach the intended handler. An empty catch requires a verified reason to ignore the failure and an adjacent explanation.
+4. Use `try/finally` for work required on both success and failure. Remove only the redundant `catch` when `finally` is present. Keep `return await` inside `try` when cleanup must wait for the result to settle. Avoid returning or throwing from `finally` in a way that masks the original outcome.
+5. Under this skill's caught-error contract, read `error.message` directly without type guards or fallback messages. Report any actual compiler or upstream contract conflict. JavaScript itself makes no such guarantee.
 
 ## Scenario 1: Keep Try/Catch with Meaningful Failure Handling
 
-Shared context: the owner supplies the candidate bindings and request functions. Requests can throw or reject unless a scenario explicitly verifies otherwise. `Message` is the page's single feedback owner; lower layers that propagate errors do not toast. The skill's caught-error message contract applies, subject to reporting actual TypeScript configuration conflicts. The paired fragments replace the same operation, not the entire application.
-
-Assume `getCandidate` can throw or reject and this page owns failure feedback through its existing `Message` API. Lack of local handling does not make the operation non-throwing. Examples using `Message.error` below assume the same feedback ownership without duplicate reporting upstream.
+The examples use existing bindings, types, and request functions. Requests may fail unless stated otherwise. In this page action, the page owns error feedback through `Message`. No other layer reports the same failure.
 
 **Positive example:**
 
@@ -27,14 +27,12 @@ try {
 
 **Negative example:**
 
-Do not omit the catch merely because the caller could handle failures:
+Removing the handler drops the page's feedback. Replacing the sequence with an unobserved promise chain also loses the failure path.
 
 ```ts
 const candidate = await getCandidate(candidateId)
 detail.value = candidate
 ```
-
-Do not replace ordinary sequential flow with a then chain:
 
 ```ts
 getCandidate(candidateId).then((candidate) => {
@@ -43,6 +41,8 @@ getCandidate(candidateId).then((candidate) => {
 ```
 
 ## Scenario 2: Share a Catch across Related Awaits
+
+The page must report failure of either request. Both versions use the profile to fetch permissions.
 
 **Positive example:**
 
@@ -55,11 +55,9 @@ try {
 }
 ```
 
-One cohesive flow does not require a separate wrapper for each await. Each await that can throw or reject must remain within the current function's try block; a catch outside a callback does not protect an await inside that callback.
-
 **Negative example:**
 
-The second rejection escapes the local handler:
+The second request falls outside the page's handler.
 
 ```ts
 let profile: CandidateProfile
@@ -72,35 +70,42 @@ try {
 const permissions = await fetchCandidatePermissions(profile.roleId)
 ```
 
-These are function-body excerpts; the returned profile is used for the dependent permission request in both versions.
+## Scenario 3: Propagate Upload Errors to the Caller
 
-## Scenario 3: Preserve the Caller's Failure Contract
+The API reads a signature and validates the upload result. The caller awaits `uploadFile` and handles failure or cancellation. The helpers below omit unrelated request fields. `sendFile` returns the decoded upload response.
 
 **Positive example:**
 
-When the caller must receive the save result or failure, retain return await and rethrow from catch:
-
 ```ts
-const submitCandidate = async (): Promise<Candidate> => {
-  try {
-    return await saveCandidate(buildCandidatePayload(form))
-  } catch (error) {
-    throw error
+const getUploadSign = async (params: UploadSignParams) => {
+  const { data } = await requestSign(params)
+  return data
+}
+
+const uploadFile = async (file: File) => {
+  const sign = await getUploadSign(buildSignParams(file))
+  const response = await sendFile(file, sign)
+  if (response.result !== true) {
+    throw new Error(response.msg || '上传失败，请重新上传')
   }
+  return response
 }
 ```
 
-An empty catch consumes the rejection. Missing local handling is not permission to discard a failure; preserve propagation when the caller owns it. Ignoring a failure is a documented exception only when the verified contract allows it.
+A failed signature request stops the upload. A rejected transfer reaches the caller unchanged. A fulfilled response indicating failure still needs the explicit business check.
 
 **Negative example:**
 
-This version silently resolves on failure and breaks the required `Promise<Candidate>` contract:
+This wrapper adds no behavior. An empty catch or a fallback success value would instead swallow the error.
 
 ```ts
-const submitCandidate = async (): Promise<Candidate> => {
+const getUploadSign = async (params: UploadSignParams) => {
   try {
-    return await saveCandidate(buildCandidatePayload(form))
-  } catch (error) {}
+    const { data } = await requestSign(params)
+    return data
+  } catch (error) {
+    throw error
+  }
 }
 ```
 
@@ -128,7 +133,7 @@ try {
 
 ## Scenario 5: Omit Try/Catch for a Verified Non-Throwing Operation
 
-Assume the implementation of `readCachedCandidate` has been verified to always fulfill, including cache misses, without synchronous throws or promise rejection. The following state assignment also needs no exception handling.
+The cache reader always fulfills, including on cache misses. The assignment also requires no error handling.
 
 **Positive example:**
 
@@ -138,8 +143,6 @@ detail.value = candidate
 ```
 
 **Negative example:**
-
-Do not add an unreachable catch merely because this verified operation is asynchronous:
 
 ```ts
 try {
@@ -152,7 +155,7 @@ try {
 
 ## Scenario 6: Catch Inside the Asynchronous Callback
 
-The owner registers an async listener with `onCandidateSelected`; registration itself does not await the callback. The existing page feedback owner handles callback failure.
+`onCandidateSelected` registers a listener without awaiting its promise. The page owns the error feedback. A catch around registration cannot catch a later rejection from the listener.
 
 **Positive example:**
 
@@ -178,11 +181,106 @@ try {
 }
 ```
 
+## Scenario 7: Wait for Completion before Cleanup
+
+A task owns a unique ID. Its cancellation entry must stay available until the task finishes or fails. The caller handles rejection.
+
+**Positive example:**
+
+```ts
+try {
+  return await runTask()
+} finally {
+  tasks.delete(id)
+}
+```
+
+**Negative example:**
+
+Remove the catch that only rethrows. Keep the `finally` block.
+
+```ts
+try {
+  return await runTask()
+} catch (error) {
+  throw error
+} finally {
+  tasks.delete(id)
+}
+```
+
+Returning a pending promise directly runs `finally` before the task settles. The user may lose the ability to cancel a running task.
+
+```ts
+try {
+  return runTask()
+} finally {
+  tasks.delete(id)
+}
+```
+
+## Scenario 8: Roll Back before Rethrowing
+
+The listener must remain active after a successful start. On failure, this layer must unsubscribe and pass the original error to the caller. Assume `unsubscribe` cannot throw.
+
+**Positive example:**
+
+```ts
+const unsubscribe = subscribe(handler)
+try {
+  await startSession()
+  return unsubscribe
+} catch (error) {
+  unsubscribe()
+  throw error
+}
+```
+
+**Negative example:**
+
+Removing the catch leaks the listener on failure. Moving `unsubscribe()` to `finally` would also break the successful session.
+
+```ts
+const unsubscribe = subscribe(handler)
+await startSession()
+return unsubscribe
+```
+
+## Scenario 9: Reject the Outer Promise from a Later Callback
+
+`readMetadata` invokes its callback asynchronously. `parseMetadata` may throw synchronously. The Promise executor has already returned when the callback runs.
+
+**Positive example:**
+
+```ts
+const loadMetadata = () => new Promise<Metadata>((resolve, reject) => {
+  readMetadata((raw) => {
+    try {
+      resolve(parseMetadata(raw))
+    } catch (error) {
+      reject(error)
+    }
+  })
+})
+```
+
+**Negative example:**
+
+Throwing from this callback leaves the outer promise pending. The call to `reject(error)` above is necessary to deliver the failure to the waiting caller.
+
+```ts
+const loadMetadata = () => new Promise<Metadata>((resolve) => {
+  readMetadata((raw) => {
+    resolve(parseMetadata(raw))
+  })
+})
+```
+
 ## Review Checklist
 
-- Verify whether the awaited operation can throw or reject. Operations confirmed to do neither do not use try/catch solely for await; do not infer this guarantee from result types or observed success.
-- Every await with possible or unverified failure uses try/catch in its current function or top-level module, including return await and condition awaits. Preserve catches required by other throwing statements.
-- Ordinary catches perform meaningful handling or preserve failure propagation; empty catches require a verified ignore contract and an adjacent explanation. Examples avoid empty catches unless that exception is the topic.
-- Rethrow-only catches remain valid when the failure condition holds; related awaits may share one catch without unnecessary nesting.
-- Catch behavior preserves the intended failure contract without invented reporting or recovery.
-- Caught messages are read directly; actual typing or upstream-contract conflicts are reported.
+- Identify who observes each rejection and who owns feedback or recovery. Check callbacks whose return values are ignored.
+- Remove catches that only propagate the original error and any obsolete `no-useless-catch` suppression. Preserve the success result and the original failure contract.
+- Keep business checks, cancellation handling, failure-only rollback, and callback rejection that settles a waiting promise.
+- Check cleanup timing on success, failure, and cancellation. Preserve `return await` when cleanup must wait.
+- Report a failure once. Do not silently swallow it. Verify and document any intentional exception to this rule.
+- Read the guaranteed `error.message` directly and report actual typing or contract conflicts.

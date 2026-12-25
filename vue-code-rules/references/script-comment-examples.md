@@ -76,7 +76,7 @@ const visible = defineModel<boolean>('visible', {
 
 ## Scenario 2: Place Watcher and Lifecycle Comments above Registrations
 
-These local excerpts assume verified auto-import coverage for the Vue APIs and owner-provided state/request functions. The page owns load-failure feedback through its existing `Message` API, without duplicate reporting upstream. Their callback awaits use the current-function try/catch required by `ts-code-rules`.
+These excerpts assume verified auto-import coverage for Vue APIs. The page supplies state and request functions. Its watcher and lifecycle callbacks own load-failure feedback, so they catch errors locally and report them once through `Message` as described in [Async and Try/Catch](../../ts-code-rules/references/async-and-try-catch.md).
 
 **Positive example:**
 

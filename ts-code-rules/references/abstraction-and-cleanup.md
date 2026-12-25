@@ -9,7 +9,7 @@ Owns Core Rule 5.
 3. **Avoid redundant structures.** Remove pass-through wrappers and meaningless intermediates. Retain structures that add business meaning, reuse, type narrowing, material readability, or correctness. Do not create a wrapper, variable, callback extraction, or guard merely to give it a name or attach a comment.
 4. **Limit cleanup to the current change.** Remove unused imports, variables, functions, types, temporary debugging, obsolete comments, and redundant aliases owned by the change. Do not expand this into unrelated legacy cleanup; separately requested cleanup still requires verification that removal is safe.
 
-Preserve the try/catch required by [Async and Try/Catch](async-and-try-catch.md) when an awaited operation can throw or reject, including rethrow-only catches. Do not add a catch solely for an await verified not to throw or reject; preserve any catch needed for other throwing statements.
+Apply [Async and Try/Catch](async-and-try-catch.md) when simplifying error handling. Remove a catch that only rethrows the original value. Preserve failure-specific work, callback-to-Promise rejection, and any `finally` block with its original cleanup timing.
 
 Shared loading, UI restrictions, and operation-entry guards belong to [Defensive Programming and Interaction State](defensive-programming.md).
 
