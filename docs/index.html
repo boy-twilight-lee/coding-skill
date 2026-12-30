@@ -8,9 +8,9 @@
   <title>Coding Skill · 面向 Codex 的编程规范</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" as="font" href="assets/geist.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="index.css?v=2">
+  <link rel="stylesheet" href="index.css?v=3">
   <script src="install.js" defer></script>
-  <script src="index.js?v=2" defer></script>
+  <script src="index.js?v=3" defer></script>
 </head>
 <body class="skill-site">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="site-symbols">
@@ -317,10 +317,9 @@
           <span class="eyebrow">03 · Install</span>
           <h2 id="install-title">安装指南</h2>
         </div>
-        <p class="section-lead">小提示：若新任务未识别 Skill，重启 Codex 即可。</p>
       </div>
-      <ol class="install-steps">
-        <li data-reveal>
+      <ol class="install-steps" data-reveal>
+        <li>
           <span class="step-no">01</span>
           <h3>克隆仓库</h3>
           <div class="install-command">
@@ -328,22 +327,16 @@
             <button class="copy-action" aria-label="复制克隆命令" data-copy="clone"><svg class="icon"><use href="#copy"/></svg></button>
           </div>
         </li>
-        <li data-reveal style="--reveal-delay: 90ms">
+        <li>
           <span class="step-no">02</span>
-          <h3>在 Codex 中打开 coding-skill 目录</h3>
-          <div class="install-actions">
-            <button class="primary-action" data-copy="prompt"><svg class="icon"><use href="#copy"/></svg>复制安装提示词</button>
-            <button class="preview-action" aria-expanded="false" aria-controls="prompt">展开预览</button>
-          </div>
-          <pre id="prompt" hidden tabindex="0"></pre>
+          <h3>在 Codex 中打开 coding-skill 目录，发送安装提示词</h3>
+          <button class="primary-action" data-copy="prompt"><svg class="icon"><use href="#copy"/></svg>复制安装提示词</button>
         </li>
-        <li data-reveal style="--reveal-delay: 180ms">
+        <li>
           <span class="step-no">03</span>
-          <h3>新建任务，开始使用</h3>
-          <div class="invoke-sample">
-            <span>显式调用</span>
-            <code>使用 $ts-code-rules 审查这次改动</code>
-          </div>
+          <h3>新建任务，试用 Skill</h3>
+          <code class="invoke-sample">使用 $ts-code-rules 审查这次改动</code>
+          <p class="install-tip">未识别 Skill 时，可重启 Codex 再试。</p>
         </li>
       </ol>
     </section>

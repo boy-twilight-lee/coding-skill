@@ -361,31 +361,23 @@ diffTabs.forEach(tab => tab.addEventListener('click', () => {
 const initialSkill = new URLSearchParams(location.search).get('skill')
 showDiff(Object.hasOwn(diffs, initialSkill) ? initialSkill : 'ts')
 
-const preview = document.querySelector('#prompt')
-const previewButton = document.querySelector('.preview-action')
-preview.textContent = installPrompt
-previewButton.addEventListener('click', () => {
-  preview.hidden = !preview.hidden
-  previewButton.setAttribute('aria-expanded', String(!preview.hidden))
-  previewButton.textContent = preview.hidden ? '展开预览' : '收起预览'
-  updateNavigation()
-})
-
-async function copyText(target) {
+const cloneCommand = document.querySelector('#clone')
+async function copyText(key) {
   clearTimeout(feedbackTimer)
   try {
-    await navigator.clipboard.writeText(target.textContent)
+    await navigator.clipboard.writeText(key === 'prompt' ? installPrompt : cloneCommand.textContent)
     feedback.textContent = '已复制到剪贴板'
   } catch {
-    if (target.hidden) previewButton.click()
-    const selection = window.getSelection()
-    selection.selectAllChildren(target)
-    target.scrollIntoView({ block: 'nearest' })
-    feedback.textContent = '已选中文本，请手动复制'
+    if (key === 'prompt') {
+      feedback.textContent = '复制失败，请从 README 获取提示词'
+    } else {
+      window.getSelection().selectAllChildren(cloneCommand)
+      feedback.textContent = '已选中命令，请手动复制'
+    }
   }
   feedbackTimer = setTimeout(() => { feedback.textContent = '' }, 2200)
 }
 
 document.querySelectorAll('[data-copy]').forEach(button => {
-  button.addEventListener('click', () => copyText(document.getElementById(button.dataset.copy)))
+  button.addEventListener('click', () => copyText(button.dataset.copy))
 })
