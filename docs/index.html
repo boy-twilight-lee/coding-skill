@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Coding Skill 为 Codex 提供 TypeScript、Vue 3、CSS 和命令执行规则。浏览技能、体验任务组合，复制安装提示词。">
+  <title>Coding Skill · 面向 Codex 的编程规范</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/geist.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="index.css">
+  <script src="install.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body class="skill-site">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="site-symbols">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.65 11.65 0 0 0-3.68 22.7c.58.1.79-.25.79-.56v-2.18c-3.24.7-3.92-1.38-3.92-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.06-.73.08-.72.08-.72 1.17.09 1.79 1.21 1.79 1.21 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.59-.3-5.31-1.3-5.31-5.76 0-1.27.46-2.31 1.2-3.13-.11-.29-.51-1.48.12-3.09 0 0 .98-.31 3.2 1.2a11.2 11.2 0 0 1 5.84 0c2.23-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.8.12 3.09.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.46-5.33 5.75.42.36.79 1.08.79 2.18v3.2c0 .31.21.67.8.55A11.65 11.65 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" height="12" width="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+
+  <div class="site-ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="#home" class="site-brand"><img src="assets/mark.svg" alt="">Coding Skill</a>
+      <nav aria-label="页面导航" id="navigation">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#compare">规范对比</a>
+        <a href="#skills">核心技能</a>
+        <a href="#examples">使用示例</a>
+        <a href="#install">安装指南</a>
+      </nav>
+      <a class="repo-link" href="https://github.com/boy-twilight-lee/coding-skill" target="_blank" rel="noopener">
+        <svg class="icon"><use href="#github"/></svg>GitHub<svg class="icon"><use href="#diagonal"/></svg>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-label="导航菜单" aria-controls="navigation">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="site-hero" id="home" aria-labelledby="title">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>Built for Codex<span class="badge-sep"></span><span class="badge-mono">4 Skills</span>
+          </div>
+          <h1 id="title">Coding <span>Skill</span></h1>
+          <p class="hero-tagline">让 Codex 按你的规范写代码</p>
+          <p class="hero-desc">按任务组合 TypeScript、Vue 3、CSS 与命令执行规则，让代码生成、重构与审查遵循同一套标准。</p>
+          <div class="hero-actions">
+            <a href="#install" class="primary-action">快速安装<svg class="icon"><use href="#arrow"/></svg></a>
+            <a href="#compare" class="secondary-action"><svg class="icon"><use href="#terminal"/></svg>查看示例</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>4</dt>
+              <dd>独立 Skill</dd>
+            </div>
+            <div>
+              <dt>6.37k</dt>
+              <dd>入口 tokens</dd>
+            </div>
+            <div>
+              <dt>52.35k</dt>
+              <dd>全量 tokens</dd>
+            </div>
+            <div>
+              <dt>MIT</dt>
+              <dd>开源协议</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-stage">
+            <div class="stage-aura"></div>
+            <svg class="stack-art" viewBox="0 0 600 560" role="presentation" focusable="false">
+              <defs>
+                <path id="plate-shape" d="M-25.2-91.9Q0-104 25.2-91.9L190.8-12.2Q216 0 190.8 12.2L25.2 91.9Q0 104-25.2 91.9L-190.8 12.2Q-216 0-190.8-12.2Z"/>
+                <filter id="blur-soft" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="14"/>
+                </filter>
+                <linearGradient id="main-top" x1="-170" y1="-104" x2="170" y2="104" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#a68eff"/>
+                  <stop offset=".48" stop-color="#6a48ff"/>
+                  <stop offset="1" stop-color="#4526e4"/>
+                </linearGradient>
+                <linearGradient id="main-side" x1="-170" y1="0" x2="170" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#3a22cf"/>
+                  <stop offset="1" stop-color="#2916a8"/>
+                </linearGradient>
+                <linearGradient id="ts-top" x1="-170" y1="-104" x2="170" y2="104" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#f4f9ff"/>
+                  <stop offset="1" stop-color="#c2dbff"/>
+                </linearGradient>
+                <linearGradient id="ts-side" x1="-170" y1="0" x2="170" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#2f7df0"/>
+                  <stop offset="1" stop-color="#1e5ecf"/>
+                </linearGradient>
+                <linearGradient id="vue-top" x1="-170" y1="-104" x2="170" y2="104" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ecfff7"/>
+                  <stop offset="1" stop-color="#b2f1db"/>
+                </linearGradient>
+                <linearGradient id="vue-side" x1="-170" y1="0" x2="170" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#0fb388"/>
+                  <stop offset="1" stop-color="#0a8c6a"/>
+                </linearGradient>
+                <linearGradient id="cli-top" x1="-170" y1="-104" x2="170" y2="104" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#fff7e6"/>
+                  <stop offset="1" stop-color="#ffd590"/>
+                </linearGradient>
+                <linearGradient id="cli-side" x1="-170" y1="0" x2="170" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#f0950a"/>
+                  <stop offset="1" stop-color="#d37a00"/>
+                </linearGradient>
+                <radialGradient id="ground" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#251878" stop-opacity=".34"/>
+                  <stop offset="1" stop-color="#251878" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <ellipse cx="300" cy="318" rx="262" ry="132" fill="none" stroke="#4a34f5" stroke-opacity=".16" stroke-dasharray="4 10"/>
+              <ellipse cx="300" cy="540" rx="205" ry="22" fill="url(#ground)"/>
+
+              <g transform="translate(300 425)">
+                <ellipse cx="0" cy="98" rx="140" ry="24" fill="#140e50" fill-opacity=".26" filter="url(#blur-soft)"/>
+                <use href="#plate-shape" y="24" fill="url(#cli-side)"/>
+                <use href="#plate-shape" fill="url(#cli-top)"/>
+                <use href="#plate-shape" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6"/>
+                <ellipse cx="-98" cy="-22" rx="62" ry="11" transform="rotate(-26 -98 -22)" fill="#ffffff" opacity=".55"/>
+                <text x="0" y="79" text-anchor="middle" font-family="Geist, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#b45309">CLI</text>
+              </g>
+
+              <g transform="translate(300 341)">
+                <ellipse cx="0" cy="98" rx="140" ry="24" fill="#140e50" fill-opacity=".26" filter="url(#blur-soft)"/>
+                <use href="#plate-shape" y="24" fill="url(#vue-side)"/>
+                <use href="#plate-shape" fill="url(#vue-top)"/>
+                <use href="#plate-shape" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6"/>
+                <ellipse cx="-98" cy="-22" rx="62" ry="11" transform="rotate(-26 -98 -22)" fill="#ffffff" opacity=".58"/>
+                <text x="0" y="79" text-anchor="middle" font-family="Geist, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#047857">Vue</text>
+              </g>
+
+              <g transform="translate(300 257)">
+                <ellipse cx="0" cy="98" rx="140" ry="24" fill="#140e50" fill-opacity=".26" filter="url(#blur-soft)"/>
+                <use href="#plate-shape" y="24" fill="url(#ts-side)"/>
+                <use href="#plate-shape" fill="url(#ts-top)"/>
+                <use href="#plate-shape" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6"/>
+                <ellipse cx="-98" cy="-22" rx="62" ry="11" transform="rotate(-26 -98 -22)" fill="#ffffff" opacity=".58"/>
+                <text x="0" y="79" text-anchor="middle" font-family="Geist, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#1d4ed8">TS</text>
+              </g>
+
+              <g transform="translate(300 173)">
+                <ellipse cx="0" cy="100" rx="146" ry="26" fill="#140e50" fill-opacity=".34" filter="url(#blur-soft)"/>
+                <use href="#plate-shape" y="24" fill="url(#main-side)"/>
+                <use href="#plate-shape" fill="url(#main-top)"/>
+                <use href="#plate-shape" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.6"/>
+                <ellipse cx="-98" cy="-22" rx="62" ry="11" transform="rotate(-26 -98 -22)" fill="#ffffff" opacity=".24"/>
+                <path d="M-44-15-64 0-44 15M44-15 64 0 44 15M14-24-14 24" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <path d="M86 92c1.2 8.8 4 11.6 12.8 12.8-8.8 1.2-11.6 4-12.8 12.8-1.2-8.8-4-11.6-12.8-12.8 8.8-1.2 11.6-4 12.8-12.8ZM536 128c.9 6.6 3 8.7 9.6 9.6-6.6.9-8.7 3-9.6 9.6-.9-6.6-3-8.7-9.6-9.6 6.6-.9 8.7-3 9.6-9.6ZM520 396c1 7.4 3.4 9.8 10.8 10.8-7.4 1-9.8 3.4-10.8 10.8-1-7.4-3.4-9.8-10.8-10.8 7.4-1 9.8-3.4 10.8-10.8ZM76 322c.8 5.8 2.6 7.6 8.4 8.4-5.8.8-7.6 2.6-8.4 8.4-.8-5.8-2.6-7.6-8.4-8.4 5.8-.8 7.6-2.6 8.4-8.4Z" fill="#6a48ff" opacity=".75"/>
+            </svg>
+            <div class="float-chip chip-a"><i class="dot dot-mint"></i><code>$vue-code-rules</code></div>
+            <div class="float-chip chip-b"><i class="dot dot-sky"></i><code>exit 0</code><span class="chip-state">PASS</span></div>
+            <div class="float-chip chip-c"><i class="dot dot-amber"></i><code>6.37k tokens</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skill-diff" id="compare" aria-labelledby="diff-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Before / After</span>
+          <h2 id="diff-title">应用规范前后</h2>
+        </div>
+        <p class="section-lead">选择一项任务，对照修改前后的代码。复制提示词后，可在 Codex 中配合自己的代码试用。</p>
+      </div>
+      <div class="diff-panel" data-reveal>
+        <div class="diff-bar">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <div class="diff-tabs" role="group" aria-label="选择对比示例">
+            <button aria-pressed="true" data-diff="ts">TypeScript</button>
+            <button aria-pressed="false" data-diff="vue">Vue 3</button>
+            <button aria-pressed="false" data-diff="css">CSS</button>
+            <button aria-pressed="false" data-diff="command">命令执行</button>
+          </div>
+          <button class="diff-skill" aria-haspopup="dialog" title="查看规则详情">$ts-code-rules</button>
+        </div>
+        <div class="diff-prompt">
+          <p id="diff-prompt" aria-live="polite"></p>
+          <button class="copy-action" data-copy="diff-prompt"><svg class="icon"><use href="#copy"/></svg>复制提示词</button>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-side diff-before">
+            <div class="diff-head"><span class="diff-pill">Before</span>调用前</div>
+            <pre class="diff-code" tabindex="0"><code id="diff-before"></code></pre>
+          </div>
+          <div class="diff-side diff-after">
+            <div class="diff-head">
+              <span class="diff-pill">After</span>调用后
+              <button class="copy-action" data-copy="diff-after"><svg class="icon"><use href="#copy"/></svg>复制代码</button>
+            </div>
+            <pre class="diff-code" tabindex="0"><code id="diff-after"></code></pre>
+          </div>
+          <div class="diff-arrow" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg></div>
+        </div>
+        <div class="diff-foot">
+          <p><strong>关键改动</strong><span id="diff-changes"></span></p>
+          <p><strong>验证方法</strong><span id="diff-check"></span></p>
+          <a target="_blank" rel="noopener" class="diff-ref">查看规则原文<svg class="icon"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="skill-library" id="skills" aria-labelledby="skills-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">01 · Skills</span>
+          <h2 id="skills-title">核心技能</h2>
+        </div>
+        <p class="section-lead">四条规范各司其职，按任务自动匹配，也可以点开卡片查看每条细则。</p>
+      </div>
+      <div class="skill-grid">
+        <button class="skill-card" data-skill="ts" aria-haspopup="dialog" data-reveal>
+          <span class="card-top">
+            <svg class="skill-logo" viewBox="0 0 40 40" aria-hidden="true">
+              <rect width="40" height="40" rx="9" fill="#3786e8"/>
+              <path d="M9 19h12m-6 0v16m19-14c-1-3-9-3.6-9 1 0 5 10 3 10 9 0 5-9 5-11 1" stroke="#fff" stroke-width="3.4" fill="none"/>
+            </svg>
+            <span class="card-index">01</span>
+          </span>
+          <strong>TypeScript</strong>
+          <span class="card-desc">明确模块导入边界，统一参数校验和异步异常处理。</span>
+          <span class="card-foot">
+            <code>$ts-code-rules</code>
+            <span class="card-more">查看规则<svg class="icon"><use href="#arrow"/></svg></span>
+          </span>
+        </button>
+
+        <button class="skill-card" data-skill="vue" aria-haspopup="dialog" data-reveal style="--reveal-delay: 70ms">
+          <span class="card-top">
+            <svg class="skill-logo" viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="#42d399" d="M0 3h8l12 21L32 3h8L20 38Z"/>
+              <path fill="#536c88" d="M8 3h7l5 9 5-9h7L20 24Z"/>
+            </svg>
+            <span class="card-index">02</span>
+          </span>
+          <strong>Vue 3</strong>
+          <span class="card-desc">规范模板写法、响应式 API 选择与组件拆分。</span>
+          <span class="card-foot">
+            <code>$vue-code-rules</code>
+            <span class="card-more">查看规则<svg class="icon"><use href="#arrow"/></svg></span>
+          </span>
+        </button>
+
+        <button class="skill-card" data-skill="css" aria-haspopup="dialog" data-reveal style="--reveal-delay: 140ms">
+          <span class="card-top">
+            <svg class="skill-logo" viewBox="0 0 40 40" aria-hidden="true">
+              <rect width="40" height="40" rx="9" fill="#9259e7"/>
+              <path d="M13 21h-3q-2 0-2 2v9q0 2 2 2h3m10-13h-4q-2 0-2 2v2.5q0 2 2 2h2q2 0 2 2V32q0 2-2 2h-4m16-13h-4q-2 0-2 2v2.5q0 2 2 2h2q2 0 2 2V32q0 2-2 2h-4" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="square"/>
+            </svg>
+            <span class="card-index">03</span>
+          </span>
+          <strong>CSS</strong>
+          <span class="card-desc">统一类名、布局与属性顺序，清理冗余样式声明。</span>
+          <span class="card-foot">
+            <code>$css-code-rules</code>
+            <span class="card-more">查看规则<svg class="icon"><use href="#arrow"/></svg></span>
+          </span>
+        </button>
+
+        <button class="skill-card" data-skill="command" aria-haspopup="dialog" data-reveal style="--reveal-delay: 210ms">
+          <span class="card-top">
+            <svg class="skill-logo" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="1.5" y="4" width="37" height="32" rx="8" fill="#fff4e6" stroke="#f0950a" stroke-width="2.6"/>
+              <path d="m10 14 6 6-6 6m11 0h8" fill="none" stroke="#e08200" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="card-index">04</span>
+          </span>
+          <strong>命令执行</strong>
+          <span class="card-desc">安全传递命令参数，处理输出编码、超时与失败报告。</span>
+          <span class="card-foot">
+            <code>$command-execution-rules</code>
+            <span class="card-more">查看规则<svg class="icon"><use href="#arrow"/></svg></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="skill-examples" id="examples" aria-labelledby="examples-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">02 · Examples</span>
+          <h2 id="examples-title">使用示例</h2>
+        </div>
+        <p class="section-lead">选择一条任务，看看 Codex 会命中哪些 Skill、按什么思路拆解。</p>
+      </div>
+      <div class="example-panel" data-reveal>
+        <div class="example-options" role="group" aria-label="选择任务">
+          <button aria-pressed="true"><span class="option-no">01</span><span>开发 Vue 组件</span></button>
+          <button aria-pressed="false"><span class="option-no">02</span><span>审查 TS 改动</span></button>
+          <button aria-pressed="false"><span class="option-no">03</span><span>优化样式布局</span></button>
+          <button aria-pressed="false"><span class="option-no">04</span><span>运行项目检查</span></button>
+        </div>
+        <div class="example-content">
+          <div class="example-bar">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="bar-title">Codex · 提示词</span>
+            <button class="copy-action" data-copy="example"><svg class="icon"><use href="#copy"/></svg>复制提示词</button>
+          </div>
+          <div class="example-body" aria-live="polite">
+            <p id="example"></p>
+            <div class="example-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skill-install" id="install" aria-labelledby="install-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">03 · Install</span>
+          <h2 id="install-title">安装指南</h2>
+        </div>
+        <p class="section-lead">小提示：若新任务未识别 Skill，重启 Codex 即可。</p>
+      </div>
+      <ol class="install-steps">
+        <li data-reveal>
+          <span class="step-no">01</span>
+          <h3>克隆仓库</h3>
+          <div class="install-command">
+            <code id="clone">git clone https://github.com/boy-twilight-lee/coding-skill.git</code>
+            <button class="copy-action" aria-label="复制克隆命令" data-copy="clone"><svg class="icon"><use href="#copy"/></svg></button>
+          </div>
+        </li>
+        <li data-reveal style="--reveal-delay: 90ms">
+          <span class="step-no">02</span>
+          <h3>在 Codex 中打开 coding-skill 目录</h3>
+          <div class="install-actions">
+            <button class="primary-action" data-copy="prompt"><svg class="icon"><use href="#copy"/></svg>复制安装提示词</button>
+            <button class="preview-action" aria-expanded="false" aria-controls="prompt">展开预览</button>
+          </div>
+          <pre id="prompt" hidden tabindex="0"></pre>
+        </li>
+        <li data-reveal style="--reveal-delay: 180ms">
+          <span class="step-no">03</span>
+          <h3>新建任务，开始使用</h3>
+          <div class="invoke-sample">
+            <span>显式调用</span>
+            <code>使用 $ts-code-rules 审查这次改动</code>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <dialog class="skill-detail" aria-labelledby="detail-title">
+    <button class="detail-close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="detail-title"></h2>
+    <code class="detail-name"></code>
+    <ul></ul>
+    <div class="detail-context"></div>
+    <div class="detail-actions">
+      <button class="primary-action" data-copy="invocation"><svg class="icon"><use href="#copy"/></svg>复制调用示例</button>
+      <a target="_blank" rel="noopener">查看规则<svg class="icon"><use href="#diagonal"/></svg></a>
+    </div>
+    <code id="invocation"></code>
+  </dialog>
+  <div class="copy-feedback" role="status"></div>
+</body>
+</html>

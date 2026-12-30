@@ -2,6 +2,8 @@
 
 面向 Codex 的编程规则，按任务组合使用。
 
+[在线文档](https://boy-twilight-lee.github.io/coding-skill/) · [规范前后对比](https://boy-twilight-lee.github.io/coding-skill/#compare) · [安装指南](#安装与更新)
+
 | Skill                                                       | 适用范围与主要要求                                                                                                                                                                          | 上下文占用：入口 / 含全部引用 |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------: |
 | [command-execution-rules](command-execution-rules/SKILL.md) | 执行命令或编写自动化时，选择直接命令或 Python 编排，规范参数安全、工作目录、输出编码、超时处理和失败报告。                                                                                  |                 1.22k / 2.42k |
@@ -11,6 +13,17 @@
 | **合计**                                                    | 四个 Skill 的文本量，按实际 token 数求和后取近似值。                                                                                                                                        |            **6.37k / 52.35k** |
 
 按 `o200k_base` 统计；入口为 `SKILL.md`，含全部引用为入口加本 Skill 的 `references/**/*.md`，1k = 1000 tokens。
+
+## 调用示例
+
+安装后，在 Codex 中选中相关代码或说明文件路径，再发送下表中的提示词。点击任务名可查看完整代码对比、对应规则和验证方法。
+
+| 任务 | 调用提示词 | 修改前 → 修改后 |
+| --- | --- | --- |
+| [订单加载](https://boy-twilight-lee.github.io/coding-skill/?skill=ts#compare) | 使用 `$ts-code-rules` 修复订单加载失败后一直转圈的问题，保留原始异常供调用方提示。 | 仅成功时结束加载 → 在 `try` 中等待请求，在 `finally` 中恢复状态 |
+| [Vue 订单按钮](https://boy-twilight-lee.github.io/coding-skill/?skill=vue#compare) | 使用 `$vue-code-rules` 整理订单按钮，保留已完成样式和 `select` 事件参数。 | 分写 `class` 和 `:class` → 用一个数组绑定固定类和状态类 |
+| [列表滚动](https://boy-twilight-lee.github.io/coding-skill/?skill=css#compare) | 使用 `$css-code-rules` 调整定高订单页，让工具栏换行后仍完整可见，只有列表滚动。 | 假设工具栏高 48px → 用纵向 Flex 布局让列表占满剩余空间 |
+| [命令执行](https://boy-twilight-lee.github.io/coding-skill/?skill=command#compare) | 使用 `$command-execution-rules` 在 Python 中调用 `rg` 按原文搜索，区分未命中和执行失败。 | 拼接命令并混淆退出码 → 独立传参，分别处理匹配、未匹配和错误 |
 
 ## 安装与更新
 

@@ -1,0 +1,10 @@
+{
+  "name": "coding-skill-site",
+  "private": true,
+  "scripts": {
+    "build": "lessc index.less index.css && node sync-prompt.js"
+  },
+  "devDependencies": {
+    "less": "4.9.1"
+  }
+}

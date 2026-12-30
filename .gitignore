@@ -1,1 +1,4 @@
 _reports/
+docs/node_modules/
+output/playwright/
+.playwright-cli/
