@@ -9,7 +9,12 @@
 }
 html {
   color-scheme: light;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 100px;
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 88px;
+  }
 }
 html:has(dialog[open]) {
   overflow: hidden;
@@ -131,23 +136,6 @@ a {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.skill-site .window-dots {
-  display: inline-flex;
-  flex: none;
-  gap: 6px;
-}
-.skill-site .window-dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ff6b5e;
-}
-.skill-site .window-dots i:nth-child(2) {
-  background: #ffb020;
-}
-.skill-site .window-dots i:nth-child(3) {
-  background: #10b98a;
-}
 .skill-site .site-symbols {
   position: absolute;
 }
@@ -201,8 +189,27 @@ a {
   }
 }
 .skill-site .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
+}
+.skill-site .site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -12px;
+  pointer-events: none;
+  background: rgba(246, 245, 240, 0.7);
+  backdrop-filter: blur(18px);
+  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-site .site-header::before {
+    transition: opacity 0.2s;
+  }
+}
+.skill-site .site-header.header-scrolled::before {
+  opacity: 1;
 }
 .skill-site .site-header .header-bar {
   position: relative;
@@ -291,8 +298,9 @@ a {
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
+    max-height: calc(100dvh - 64px - 20px);
     width: 100%;
-    transform: none;
+    overflow-y: auto;
     padding: 10px;
     background: #ffffff;
     border: 1px solid rgba(14, 16, 32, 0.08);
@@ -395,6 +403,15 @@ a {
 .skill-site .site-hero {
   position: relative;
   overflow: hidden;
+  margin-top: -76px;
+  padding-top: 76px;
+  mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+}
+@media (max-width: 760px) {
+  .skill-site .site-hero {
+    margin-top: -64px;
+    padding-top: 64px;
+  }
 }
 .skill-site .site-hero::before {
   content: '';
@@ -914,115 +931,44 @@ a {
     border-radius: 22px;
   }
 }
-.skill-site .skill-diff .diff-bar {
+.skill-site .skill-diff .diff-tabs {
   padding: 13px clamp(14px, 2.4vw, 22px);
   border-bottom: 1px solid rgba(14, 16, 32, 0.08);
-  background: linear-gradient(180deg, #fbfbfd, #f5f5fa);
+  background: #f6f6fb;
   display: flex;
-  align-items: center;
-  gap: 14px;
+  gap: 4px;
 }
-@media (max-width: 760px) {
-  .skill-site .skill-diff .diff-bar {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-}
-.skill-site .skill-diff .diff-bar .diff-tabs {
-  padding: 4px;
-  border-radius: 12px;
-  background: rgba(14, 16, 32, 0.05);
-  display: flex;
-  gap: 3px;
-}
-@media (max-width: 760px) {
-  .skill-site .skill-diff .diff-bar .diff-tabs {
-    width: 100%;
-    order: 3;
-  }
-}
-.skill-site .skill-diff .diff-bar .diff-tabs button {
+.skill-site .skill-diff .diff-tabs button {
   padding: 8px 14px;
   border-radius: 9px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: #5c6178;
   white-space: nowrap;
   transition: color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 @media (max-width: 760px) {
-  .skill-site .skill-diff .diff-bar .diff-tabs button {
+  .skill-site .skill-diff .diff-tabs button {
     padding: 8px 3px;
     font-size: clamp(11px, 3.3vw, 13px);
     flex-grow: 1;
   }
 }
-.skill-site .skill-diff .diff-bar .diff-tabs button:hover {
+.skill-site .skill-diff .diff-tabs button:hover {
   color: #0e1020;
 }
-.skill-site .skill-diff .diff-bar .diff-tabs button[aria-pressed='true'] {
+.skill-site .skill-diff .diff-tabs button[aria-pressed='true'] {
   background: #ffffff;
   box-shadow: 0 5px 12px -7px rgba(20, 14, 70, 0.45), inset 0 0 0 1px rgba(14, 16, 32, 0.08);
   color: #4a34f5;
 }
-.skill-site .skill-diff .diff-bar .diff-skill {
-  margin-left: auto;
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: rgba(74, 52, 245, 0.08);
-  font: 600 12.5px/1 'Cascadia Code', Consolas, monospace;
-  color: #4a34f5;
-  white-space: nowrap;
-  transition: background 0.2s, transform 0.2s;
-}
-.skill-site .skill-diff .diff-bar .diff-skill:hover {
-  transform: translateY(-1px);
-  background: rgba(74, 52, 245, 0.14);
-}
 .skill-site .skill-diff .diff-prompt {
   padding: 18px clamp(14px, 2.4vw, 22px);
   border-bottom: 1px solid rgba(14, 16, 32, 0.08);
-  display: flex;
-  align-items: center;
-  gap: 12px 28px;
-}
-@media (max-width: 760px) {
-  .skill-site .skill-diff .diff-prompt {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-.skill-site .skill-diff .diff-prompt p {
   font-size: 15px;
   font-weight: 550;
   line-height: 1.8;
   overflow-wrap: anywhere;
-}
-.skill-site .skill-diff .diff-prompt .copy-action {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border: 1px solid rgba(14, 16, 32, 0.14);
-  border-radius: 10px;
-  background: #ffffff;
-  font-size: 13px;
-  font-weight: 550;
-  color: #2c3047;
-  white-space: nowrap;
-  transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
-}
-.skill-site .skill-diff .diff-prompt .copy-action .icon {
-  width: 15px;
-  height: 15px;
-}
-.skill-site .skill-diff .diff-prompt .copy-action:hover {
-  color: #4a34f5;
-  border-color: rgba(74, 52, 245, 0.32);
-  background: rgba(74, 52, 245, 0.045);
-  box-shadow: 0 6px 14px -8px rgba(74, 52, 245, 0.45);
 }
 .skill-site .skill-diff .diff-grid {
   position: relative;
@@ -1043,7 +989,6 @@ a {
   }
 }
 .skill-site .skill-diff .diff-grid .diff-side .diff-head {
-  min-height: 36px;
   margin-bottom: 12px;
   font-size: 13.5px;
   font-weight: 650;
@@ -1058,32 +1003,6 @@ a {
   font: 700 10.5px/1 'Cascadia Code', Consolas, monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-.skill-site .skill-diff .diff-grid .diff-side .diff-head .copy-action {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border: 1px solid rgba(14, 16, 32, 0.14);
-  border-radius: 10px;
-  background: #ffffff;
-  font-size: 13px;
-  font-weight: 550;
-  color: #2c3047;
-  white-space: nowrap;
-  transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
-}
-.skill-site .skill-diff .diff-grid .diff-side .diff-head .copy-action .icon {
-  width: 15px;
-  height: 15px;
-}
-.skill-site .skill-diff .diff-grid .diff-side .diff-head .copy-action:hover {
-  color: #4a34f5;
-  border-color: rgba(74, 52, 245, 0.32);
-  background: rgba(74, 52, 245, 0.045);
-  box-shadow: 0 6px 14px -8px rgba(74, 52, 245, 0.45);
 }
 .skill-site .skill-diff .diff-grid .diff-side .diff-code {
   font: 13px/1.85 'Cascadia Code', Consolas, monospace;
@@ -1574,49 +1493,6 @@ a {
     padding: 16px 16px 24px;
   }
 }
-.skill-site .skill-examples .example-panel .example-content .example-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(14, 16, 32, 0.08);
-}
-.skill-site .skill-examples .example-panel .example-content .example-bar .bar-title {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: #5c6178;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.skill-site .skill-examples .example-panel .example-content .example-bar .copy-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border: 1px solid rgba(14, 16, 32, 0.14);
-  border-radius: 10px;
-  background: #ffffff;
-  font-size: 13px;
-  font-weight: 550;
-  color: #2c3047;
-  white-space: nowrap;
-  transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
-  margin-left: auto;
-}
-.skill-site .skill-examples .example-panel .example-content .example-bar .copy-action .icon {
-  width: 15px;
-  height: 15px;
-}
-.skill-site .skill-examples .example-panel .example-content .example-bar .copy-action:hover {
-  color: #4a34f5;
-  border-color: rgba(74, 52, 245, 0.32);
-  background: rgba(74, 52, 245, 0.045);
-  box-shadow: 0 6px 14px -8px rgba(74, 52, 245, 0.45);
-}
 .skill-site .skill-examples .example-panel .example-content .example-body #example {
   font-size: clamp(17px, 1.75vw, 22px);
   font-weight: 550;
@@ -1978,77 +1854,8 @@ a {
   font-size: 13px;
   color: #5c6178;
 }
-.skill-site .skill-detail .detail-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px 18px;
-  margin: 22px 0 14px;
-  padding-top: 22px;
-  border-top: 1px dashed rgba(14, 16, 32, 0.14);
-}
-.skill-site .skill-detail .detail-actions .primary-action {
-  height: 50px;
-  padding: 0 25px;
-  border-radius: 13px;
-  font-size: 16px;
-  font-weight: 600;
-  gap: 12px;
-  white-space: nowrap;
-  transition: transform 0.2s, box-shadow 0.25s, background 0.25s, border-color 0.25s, color 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(115deg, #4330ec, #6c3df5 48%, #8a3ff5);
-  background-size: 160% 100%;
-  background-position: 0 50%;
-  color: #fff;
-  box-shadow: 0 16px 30px -14px rgba(74, 52, 245, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  height: 46px;
-  padding: 0 18px;
-  font-size: 15px;
-  gap: 8px;
-}
-.skill-site .skill-detail .detail-actions .primary-action:hover {
-  transform: translateY(-2px);
-}
-.skill-site .skill-detail .detail-actions .primary-action:active {
-  transform: translateY(0);
-}
-@media (max-width: 760px) {
-  .skill-site .skill-detail .detail-actions .primary-action {
-    height: 46px;
-    padding: 0 18px;
-    font-size: 15px;
-    gap: 8px;
-  }
-}
-.skill-site .skill-detail .detail-actions .primary-action:hover {
-  background-position: 100% 50%;
-  box-shadow: 0 22px 36px -14px rgba(74, 52, 245, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.36);
-}
-.skill-site .skill-detail .detail-actions a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #4a34f5;
-  transition: color 0.2s;
-}
-.skill-site .skill-detail .detail-actions a .icon {
-  width: 15px;
-  height: 15px;
-  transition: transform 0.2s;
-}
-.skill-site .skill-detail .detail-actions a:hover {
-  color: #260cef;
-}
-.skill-site .skill-detail .detail-actions a:hover .icon {
-  transform: translate(2px, -2px);
-}
 .skill-site .skill-detail #invocation {
-  display: block;
+  margin: 18px 0;
   padding: 12px 14px;
   border: 1px solid rgba(14, 16, 32, 0.08);
   border-radius: 12px;
@@ -2056,6 +1863,27 @@ a {
   font: 13px/1.7 'Cascadia Code', Consolas, monospace;
   color: #2c3047;
   overflow-wrap: anywhere;
+  display: block;
+}
+.skill-site .skill-detail .detail-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a34f5;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.skill-site .skill-detail .detail-link .icon {
+  height: 15px;
+  width: 15px;
+  transition: transform 0.2s;
+}
+.skill-site .skill-detail .detail-link:hover {
+  color: #260cef;
+}
+.skill-site .skill-detail .detail-link:hover .icon {
+  transform: translate(2px, -2px);
 }
 .skill-site .copy-feedback {
   position: fixed;

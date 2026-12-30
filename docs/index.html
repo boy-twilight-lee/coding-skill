@@ -8,9 +8,9 @@
   <title>Coding Skill · 面向 Codex 的编程规范</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" as="font" href="assets/geist.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="index.css?v=2">
   <script src="install.js" defer></script>
-  <script src="index.js" defer></script>
+  <script src="index.js?v=2" defer></script>
 </head>
 <body class="skill-site">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="site-symbols">
@@ -186,33 +186,22 @@
           <span class="eyebrow">Before / After</span>
           <h2 id="diff-title">应用规范前后</h2>
         </div>
-        <p class="section-lead">选择一项任务，对照修改前后的代码。复制提示词后，可在 Codex 中配合自己的代码试用。</p>
       </div>
       <div class="diff-panel" data-reveal>
-        <div class="diff-bar">
-          <span class="window-dots"><i></i><i></i><i></i></span>
-          <div class="diff-tabs" role="group" aria-label="选择对比示例">
-            <button aria-pressed="true" data-diff="ts">TypeScript</button>
-            <button aria-pressed="false" data-diff="vue">Vue 3</button>
-            <button aria-pressed="false" data-diff="css">CSS</button>
-            <button aria-pressed="false" data-diff="command">命令执行</button>
-          </div>
-          <button class="diff-skill" aria-haspopup="dialog" title="查看规则详情">$ts-code-rules</button>
+        <div class="diff-tabs" role="group" aria-label="选择对比示例">
+          <button aria-pressed="true" data-diff="ts">TypeScript</button>
+          <button aria-pressed="false" data-diff="vue">Vue 3</button>
+          <button aria-pressed="false" data-diff="css">CSS</button>
+          <button aria-pressed="false" data-diff="command">命令执行</button>
         </div>
-        <div class="diff-prompt">
-          <p id="diff-prompt" aria-live="polite"></p>
-          <button class="copy-action" data-copy="diff-prompt"><svg class="icon"><use href="#copy"/></svg>复制提示词</button>
-        </div>
+        <p class="diff-prompt" id="diff-prompt" aria-live="polite"></p>
         <div class="diff-grid">
           <div class="diff-side diff-before">
             <div class="diff-head"><span class="diff-pill">Before</span>调用前</div>
             <pre class="diff-code" tabindex="0"><code id="diff-before"></code></pre>
           </div>
           <div class="diff-side diff-after">
-            <div class="diff-head">
-              <span class="diff-pill">After</span>调用后
-              <button class="copy-action" data-copy="diff-after"><svg class="icon"><use href="#copy"/></svg>复制代码</button>
-            </div>
+            <div class="diff-head"><span class="diff-pill">After</span>调用后</div>
             <pre class="diff-code" tabindex="0"><code id="diff-after"></code></pre>
           </div>
           <div class="diff-arrow" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg></div>
@@ -231,7 +220,6 @@
           <span class="eyebrow">01 · Skills</span>
           <h2 id="skills-title">核心技能</h2>
         </div>
-        <p class="section-lead">四条规范各司其职，按任务自动匹配，也可以点开卡片查看每条细则。</p>
       </div>
       <div class="skill-grid">
         <button class="skill-card" data-skill="ts" aria-haspopup="dialog" data-reveal>
@@ -306,7 +294,6 @@
           <span class="eyebrow">02 · Examples</span>
           <h2 id="examples-title">使用示例</h2>
         </div>
-        <p class="section-lead">选择一条任务，看看 Codex 会命中哪些 Skill、按什么思路拆解。</p>
       </div>
       <div class="example-panel" data-reveal>
         <div class="example-options" role="group" aria-label="选择任务">
@@ -316,11 +303,6 @@
           <button aria-pressed="false"><span class="option-no">04</span><span>运行项目检查</span></button>
         </div>
         <div class="example-content">
-          <div class="example-bar">
-            <span class="window-dots"><i></i><i></i><i></i></span>
-            <span class="bar-title">Codex · 提示词</span>
-            <button class="copy-action" data-copy="example"><svg class="icon"><use href="#copy"/></svg>复制提示词</button>
-          </div>
           <div class="example-body" aria-live="polite">
             <p id="example"></p>
             <div class="example-result"></div>
@@ -374,11 +356,8 @@
     <code class="detail-name"></code>
     <ul></ul>
     <div class="detail-context"></div>
-    <div class="detail-actions">
-      <button class="primary-action" data-copy="invocation"><svg class="icon"><use href="#copy"/></svg>复制调用示例</button>
-      <a target="_blank" rel="noopener">查看规则<svg class="icon"><use href="#diagonal"/></svg></a>
-    </div>
     <code id="invocation"></code>
+    <a class="detail-link" target="_blank" rel="noopener">查看规则原文<svg class="icon"><use href="#diagonal"/></svg></a>
   </dialog>
   <div class="copy-feedback" role="status"></div>
 </body>

@@ -178,6 +178,7 @@ async function loadOrder(id: string) {
 }
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const header = document.querySelector('.site-header')
 const menu = document.querySelector('.menu-toggle')
 const navigation = document.querySelector('#navigation')
 const links = [...navigation.querySelectorAll('a')]
@@ -200,6 +201,7 @@ document.addEventListener('keydown', event => {
 })
 
 function updateNavigation() {
+  header.classList.toggle('header-scrolled', window.scrollY > 0)
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
   const current = atEnd ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= 120)
   for (const link of links) {
@@ -269,7 +271,6 @@ function showSkill(card) {
   dialog.querySelector('.detail-context').textContent = `上下文占用约 ${skill.tokens[0]} tokens，含全部引用约 ${skill.tokens[1]} tokens`
   dialog.querySelector('a').href = `https://github.com/boy-twilight-lee/coding-skill/blob/master/${skill.name}/SKILL.md`
   dialog.querySelector('#invocation').textContent = invocation(card.dataset.skill)
-  dialog.append(feedback)
   dialog.showModal()
 }
 
@@ -282,10 +283,6 @@ dialog.addEventListener('click', event => {
   const bounds = dialog.getBoundingClientRect()
   if (event.clientX < bounds.left || event.clientX > bounds.right ||
       event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close()
-})
-dialog.addEventListener('close', () => {
-  feedback.textContent = ''
-  document.body.append(feedback)
 })
 
 const exampleButtons = document.querySelectorAll('.example-options button')
@@ -317,13 +314,12 @@ const diffTabs = document.querySelectorAll('.diff-tabs button')
 const diffBefore = document.querySelector('#diff-before')
 const diffAfter = document.querySelector('#diff-after')
 const diffChanges = document.querySelector('#diff-changes')
-const diffSkill = document.querySelector('.diff-skill')
 const diffGrid = document.querySelector('.diff-grid')
 const diffPrompt = document.querySelector('#diff-prompt')
 const diffCheck = document.querySelector('#diff-check')
 const diffRef = document.querySelector('.diff-ref')
 
-// 行首标记只控制高亮，复制时保留原始缩进和换行。
+// 行首标记只控制高亮，保留代码的原始缩进和换行。
 function renderDiffCode(container, code) {
   const lines = code.split('\n')
   container.replaceChildren(...lines.map((line, index) => {
@@ -346,8 +342,6 @@ function showDiff(key, animate = false) {
   diffCheck.textContent = diff.check
   diffRef.firstChild.textContent = key === 'command' ? '查看 run_command 实现' : '查看规则原文'
   diffRef.href = `https://github.com/boy-twilight-lee/coding-skill/blob/master/${skill.name}/references/${diff.reference}`
-  diffSkill.textContent = '$' + skill.name
-  diffSkill.dataset.skill = key
   if (animate && diffGrid && !reduceMotion.matches) {
     diffGrid.animate([
       { opacity: 0, transform: 'translateY(8px)' },
@@ -364,9 +358,6 @@ diffTabs.forEach(tab => tab.addEventListener('click', () => {
   url.hash = 'compare'
   history.replaceState(null, '', url)
 }))
-diffSkill.addEventListener('click', () => {
-  document.querySelector(`.skill-card[data-skill="${diffSkill.dataset.skill}"]`)?.click()
-})
 const initialSkill = new URLSearchParams(location.search).get('skill')
 showDiff(Object.hasOwn(diffs, initialSkill) ? initialSkill : 'ts')
 

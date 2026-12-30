@@ -18,11 +18,12 @@
 @fuchsia: #c13df0;
 @mint: #0fa882;
 @amber: #ef8a00;
-@coral: #ff6b5e;
 @mono: 'Cascadia Code', Consolas, monospace;
 @ease: cubic-bezier(.2, .7, .2, 1);
 @phone: ~'(max-width: 760px)';
 @tablet: ~'(max-width: 1040px)';
+@header-height: 76px;
+@phone-header-height: 64px;
 
 * {
   box-sizing: border-box;
@@ -30,7 +31,10 @@
 
 html {
   color-scheme: light;
-  scroll-padding-top: 24px;
+  scroll-padding-top: @header-height + 24px;
+  @media @{phone} {
+    scroll-padding-top: @phone-header-height + 24px;
+  }
   &:has(dialog[open]) {
     overflow: hidden;
   }
@@ -261,24 +265,6 @@ a {
     stroke-linejoin: round;
   }
 
-  .window-dots {
-    display: inline-flex;
-    flex: none;
-    gap: 6px;
-    i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: @coral;
-      &:nth-child(2) {
-        background: #ffb020;
-      }
-      &:nth-child(3) {
-        background: #10b98a;
-      }
-    }
-  }
-
   .site-symbols {
     position: absolute;
   }
@@ -334,17 +320,36 @@ a {
   // Header
   // ---------------------------------------------------------------------------
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 20;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 -12px;
+      pointer-events: none;
+      background: fade(@paper, 70%);
+      backdrop-filter: blur(18px);
+      mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+      opacity: 0;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: opacity .2s;
+      }
+    }
+    &.header-scrolled {
+      &::before {
+        opacity: 1;
+      }
+    }
     .header-bar {
       position: relative;
-      height: 76px;
+      height: @header-height;
       display: flex;
       align-items: center;
       justify-content: space-between;
       .container();
       @media @{phone} {
-        height: 64px;
+        height: @phone-header-height;
       }
       .site-brand {
         .brand();
@@ -388,8 +393,9 @@ a {
           position: absolute;
           top: calc(100% + 10px);
           left: 0;
+          max-height: calc(100dvh - @phone-header-height - 20px);
           width: 100%;
-          transform: none;
+          overflow-y: auto;
           padding: 10px;
           background: @surface;
           border: 1px solid @line;
@@ -491,6 +497,13 @@ a {
   .site-hero {
     position: relative;
     overflow: hidden;
+    margin-top: -@header-height;
+    padding-top: @header-height;
+    mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+    @media @{phone} {
+      margin-top: -@phone-header-height;
+      padding-top: @phone-header-height;
+    }
     &::before {
       content: '';
       position: absolute;
@@ -882,85 +895,42 @@ a {
         border-radius: 22px;
       }
     }
-    .diff-bar {
+    .diff-tabs {
       padding: 13px clamp(14px, 2.4vw, 22px);
       border-bottom: 1px solid @line;
-      background: linear-gradient(180deg, #fbfbfd, #f5f5fa);
+      background: #f6f6fb;
       display: flex;
-      align-items: center;
-      gap: 14px;
-      @media @{phone} {
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .diff-tabs {
-        padding: 4px;
-        border-radius: 12px;
-        background: rgba(14, 16, 32, .05);
-        display: flex;
-        gap: 3px;
-        @media @{phone} {
-          width: 100%;
-          order: 3;
-        }
-        button {
-          padding: 8px 14px;
-          border-radius: 9px;
-          font-size: 13.5px;
-          font-weight: 600;
-          color: @muted;
-          white-space: nowrap;
-          transition: color .2s, background .2s, box-shadow .2s;
-          @media @{phone} {
-            padding: 8px 3px;
-            font-size: clamp(11px, 3.3vw, 13px);
-            flex-grow: 1;
-          }
-          &:hover {
-            color: @ink;
-          }
-          &[aria-pressed='true'] {
-            background: @surface;
-            box-shadow: 0 5px 12px -7px rgba(20, 14, 70, .45), inset 0 0 0 1px @line;
-            color: @indigo;
-          }
-        }
-      }
-      .diff-skill {
-        margin-left: auto;
-        padding: 7px 10px;
-        border-radius: 8px;
-        background: rgba(74, 52, 245, .08);
-        font: 600 12.5px/1 @mono;
-        color: @indigo;
+      gap: 4px;
+      button {
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        color: @muted;
         white-space: nowrap;
-        transition: background .2s, transform .2s;
+        transition: color .2s, background .2s, box-shadow .2s;
+        @media @{phone} {
+          padding: 8px 3px;
+          font-size: clamp(11px, 3.3vw, 13px);
+          flex-grow: 1;
+        }
         &:hover {
-          transform: translateY(-1px);
-          background: rgba(74, 52, 245, .14);
+          color: @ink;
+        }
+        &[aria-pressed='true'] {
+          background: @surface;
+          box-shadow: 0 5px 12px -7px rgba(20, 14, 70, .45), inset 0 0 0 1px @line;
+          color: @indigo;
         }
       }
     }
     .diff-prompt {
       padding: 18px clamp(14px, 2.4vw, 22px);
       border-bottom: 1px solid @line;
-      display: flex;
-      align-items: center;
-      gap: 12px 28px;
-      @media @{phone} {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      p {
-        font-size: 15px;
-        font-weight: 550;
-        line-height: 1.8;
-        overflow-wrap: anywhere;
-      }
-      .copy-action {
-        margin-left: auto;
-        .copy();
-      }
+      font-size: 15px;
+      font-weight: 550;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
     }
     .diff-grid {
       position: relative;
@@ -975,7 +945,6 @@ a {
           padding: 12px 14px 18px;
         }
         .diff-head {
-          min-height: 36px;
           margin-bottom: 12px;
           font-size: 13.5px;
           font-weight: 650;
@@ -989,10 +958,6 @@ a {
             font: 700 10.5px/1 @mono;
             letter-spacing: .1em;
             text-transform: uppercase;
-          }
-          .copy-action {
-            margin-left: auto;
-            .copy();
           }
         }
         .diff-code {
@@ -1454,27 +1419,6 @@ a {
         @media @{phone} {
           padding: 16px 16px 24px;
         }
-        .example-bar {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          margin-bottom: 24px;
-          padding-bottom: 16px;
-          border-bottom: 1px solid @line;
-          .bar-title {
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: .03em;
-            color: @muted;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
-          .copy-action {
-            .copy();
-            margin-left: auto;
-          }
-        }
         .example-body {
           #example {
             font-size: clamp(17px, 1.75vw, 22px);
@@ -1780,44 +1724,8 @@ a {
       font-size: 13px;
       color: @muted;
     }
-    .detail-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px 18px;
-      margin: 22px 0 14px;
-      padding-top: 22px;
-      border-top: 1px dashed @line-strong;
-      .primary-action {
-        .primary();
-        height: 46px;
-        padding: 0 18px;
-        font-size: 15px;
-        gap: 8px;
-      }
-      a {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 14px;
-        font-weight: 600;
-        color: @indigo;
-        transition: color .2s;
-        .icon {
-          width: 15px;
-          height: 15px;
-          transition: transform .2s;
-        }
-        &:hover {
-          color: darken(@indigo, 9%);
-          .icon {
-            transform: translate(2px, -2px);
-          }
-        }
-      }
-    }
     #invocation {
-      display: block;
+      margin: 18px 0;
       padding: 12px 14px;
       border: 1px solid @line;
       border-radius: 12px;
@@ -1825,6 +1733,27 @@ a {
       font: 13px/1.7 @mono;
       color: @ink-soft;
       overflow-wrap: anywhere;
+      display: block;
+    }
+    .detail-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: @indigo;
+      transition: color .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      .icon {
+        height: 15px;
+        width: 15px;
+        transition: transform .2s;
+      }
+      &:hover {
+        color: darken(@indigo, 9%);
+        .icon {
+          transform: translate(2px, -2px);
+        }
+      }
     }
   }
 
